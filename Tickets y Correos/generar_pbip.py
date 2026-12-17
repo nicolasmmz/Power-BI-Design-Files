@@ -59,7 +59,7 @@ ref table Tickets
 ref table Calendario
 """)
 
-w(f"{SM}/definition/expressions.tmdl", f"""expression RutaExcel = "C:\\Users\\nmunozm\\Documents\\Tickets SAP mesa de ayuda\\power bi\\metricas_tickets_correo.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+w(f"{SM}/definition/expressions.tmdl", f"""expression RutaExcel = "C:\\Users\\nmunozm\\Documents\\Tickets SAP mesa de ayuda\\power bi\\BASES\\metricas_tickets_correo.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 \tlineageTag: {gid('expr/RutaExcel')}
 
 \tannotation PBI_ResultType = Text
