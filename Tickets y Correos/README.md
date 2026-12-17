@@ -3,7 +3,7 @@
 Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 
 ## Abrir
-1. Dejar `metricas_tickets_correo.xlsx` en `C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\` (ruta ya configurada en el parámetro `RutaExcel`).
+1. Dejar `metricas_tickets_correo.xlsx` en `C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\BASES\` (ruta ya configurada en el parámetro `RutaExcel`).
 2. Abrir `TicketsCorreo.pbip` en Power BI Desktop (vista previa PBIR/TMDL habilitada si la versión lo pide).
 3. Si el xlsx está en otra ruta: Transformar datos > Administrar parámetros > `RutaExcel`.
 4. Cerrar y aplicar / Actualizar.
