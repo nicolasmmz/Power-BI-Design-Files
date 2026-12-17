@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "TicketsCorreo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "04ca7fae-a95f-5356-87e5-91b82ca41e18"
+  }
+}

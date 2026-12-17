@@ -1,0 +1,82 @@
+table Calendario
+	lineageTag: 17bc181d-8a28-52a4-a612-10ea19e9fed5
+	dataCategory: Time
+
+	column Fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: eeacb730-5495-52ac-b218-d87cf42eccd9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Fecha]
+		isKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: a6ad0d34-d7f7-5292-84f8-16da47b9c3aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Anio]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNum
+		dataType: int64
+		formatString: 0
+		lineageTag: a945cdf2-38b8-5ce3-a5b9-ecb975e595e1
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnioMes
+		dataType: int64
+		formatString: 0
+		lineageTag: 935e33c1-9df1-58cc-956e-7c7a9a2fd8da
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: string
+		lineageTag: 878b7100-5fea-5ab1-b60e-0b7662d195c0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: AnioMes
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesCorto
+		dataType: string
+		lineageTag: 4944ac1b-880d-560c-a2bd-1c8387e277b0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesCorto]
+		sortByColumn: AnioMes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = ```
+				VAR _ini = DATE ( YEAR ( MIN ( Tickets[FECHA] ) ), MONTH ( MIN ( Tickets[FECHA] ) ), 1 )
+				VAR _fin = EOMONTH ( MAX ( Tickets[FECHA] ), 0 )
+				RETURN
+				    ADDCOLUMNS (
+				        SELECTCOLUMNS ( CALENDAR ( _ini, _fin ), "Fecha", [Date] ),
+				        "Anio", YEAR ( [Fecha] ),
+				        "MesNum", MONTH ( [Fecha] ),
+				        "AnioMes", YEAR ( [Fecha] ) * 100 + MONTH ( [Fecha] ),
+				        "Mes", UPPER ( LEFT ( FORMAT ( [Fecha], "mmm", "es-ES" ), 1 ) ) & MID ( FORMAT ( [Fecha], "mmm", "es-ES" ), 2, 3 ) & " " & YEAR ( [Fecha] ),
+				        "MesCorto", UPPER ( LEFT ( FORMAT ( [Fecha], "mmm", "es-ES" ), 1 ) ) & MID ( FORMAT ( [Fecha], "mmm", "es-ES" ), 2, 3 )
+				    )
+				```
+
+	annotation PBI_Id = 82ca351dc0bd57eeb877

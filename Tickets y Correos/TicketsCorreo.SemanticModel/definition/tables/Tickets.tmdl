@@ -1,0 +1,141 @@
+table Tickets
+	lineageTag: d86b0b3a-c14d-59a5-86ba-51e71c45efa8
+
+	measure 'Total de tickets' = COUNTROWS ( Tickets )
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: 73494fe8-5b50-5d85-ad42-558d80048c32
+
+	measure 'Tickets con correo' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: c24e38c3-55bc-507a-a56a-629c8d588e13
+
+	measure 'Tickets sin correo' = [Total de tickets] - [Tickets con correo]
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: 7232ac0c-14a9-5d1e-94b4-155539569884
+
+	measure '% con correo' = DIVIDE ( [Tickets con correo], [Total de tickets] )
+		formatString: 0.0%
+		displayFolder: Métricas
+		lineageTag: 3dac49b2-18db-5189-8e16-8c4d72cd65ae
+
+	measure 'Sin tema asignado' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: 6991ad1c-f5cb-52a7-b8ca-9a3c0999c2f7
+
+	measure Subtitulo = 
+			"Período: " & FORMAT ( MIN ( Tickets[FECHA] ), "mmm", "es-ES" ) & " – " & FORMAT ( MAX ( Tickets[FECHA] ), "d mmm yyyy", "es-ES" )
+				& "  ·  Fuente: metricas_tickets_correo.xlsx  ·  ""Correo"" = DETALLE contiene ""correo"""
+		displayFolder: Textos
+		lineageTag: 9aaa8d73-0b82-52c1-bd46-6a74fa6cb87f
+
+	column SOLICITANTE
+		dataType: string
+		lineageTag: c064abbe-1d67-587e-bd66-16fae4b12557
+		summarizeBy: none
+		sourceColumn: SOLICITANTE
+
+		annotation SummarizationSetBy = Automatic
+
+	column ORIGEN
+		dataType: int64
+		formatString: 0
+		lineageTag: c15ec9aa-be99-52d8-972e-3e897983eab3
+		summarizeBy: none
+		sourceColumn: ORIGEN
+
+		annotation SummarizationSetBy = Automatic
+
+	column CATEGORIA
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e456a40-05d0-54d6-911b-4eb4c3783b5c
+		summarizeBy: none
+		sourceColumn: CATEGORIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TEMA
+		dataType: string
+		lineageTag: 85811209-3422-5ae0-9423-59f8780a9a70
+		summarizeBy: none
+		sourceColumn: TEMA
+
+		annotation SummarizationSetBy = Automatic
+
+	column RESOLUTOR
+		dataType: string
+		lineageTag: 136f8c42-b89a-59f6-9692-1a1aa698efa5
+		summarizeBy: none
+		sourceColumn: RESOLUTOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column DETALLE
+		dataType: string
+		lineageTag: a47a450c-28e3-5fde-8d42-7945f311a6ff
+		summarizeBy: none
+		sourceColumn: DETALLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column FECHA
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b8b681fc-36e3-51b5-82da-336c6de4091a
+		summarizeBy: none
+		sourceColumn: FECHA
+
+		annotation SummarizationSetBy = Automatic
+
+	column DIAS
+		dataType: int64
+		formatString: 0
+		lineageTag: 7869aebf-386d-5b20-bc04-7000eabb8caf
+		summarizeBy: sum
+		sourceColumn: DIAS
+
+		annotation SummarizationSetBy = Automatic
+
+	column ESTADO
+		dataType: string
+		lineageTag: ea638a1a-8446-5c19-abb1-cd151ab64da5
+		summarizeBy: none
+		sourceColumn: ESTADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column MES
+		dataType: string
+		lineageTag: 7887def5-d7e5-511c-ad6d-f9fe8600d9f4
+		summarizeBy: none
+		sourceColumn: MES
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES_CORREO
+		dataType: int64
+		formatString: 0
+		lineageTag: 699077b5-dfa1-5106-8919-b6e0fe99e447
+		summarizeBy: sum
+		sourceColumn: ES_CORREO
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tickets = m
+		mode: import
+		source =
+				let
+				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
+				    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
+				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}}),
+				    TemaVacio = Table.ReplaceValue(Tipos, each [TEMA], each if [TEMA] = null or Text.Trim([TEMA]) = "" then "Sin tema" else [TEMA], Replacer.ReplaceValue, {"TEMA"})
+				in
+				    TemaVacio
+
+	annotation PBI_ResultType = Table
