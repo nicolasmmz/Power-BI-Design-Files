@@ -4,10 +4,10 @@
   "position": {
     "x": 30,
     "y": 720,
-    "z": 9000,
+    "z": 10000,
     "height": 350,
     "width": 1090,
-    "tabOrder": 9000
+    "tabOrder": 10000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -182,7 +182,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Top 10 usuarios que más escriben por correo'"
+                  "Value": "'Usuarios con más correos (Top 10)'"
                 }
               }
             },

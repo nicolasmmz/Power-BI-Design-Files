@@ -21,6 +21,12 @@ table Tickets
 		displayFolder: Métricas
 		lineageTag: 3dac49b2-18db-5189-8e16-8c4d72cd65ae
 
+	measure 'Usuario con más correos' = 
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Tickets con correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
+			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[SOLICITANTE] ) & " (" & MAXX ( _t, [@c] ) & ")" )
+		displayFolder: Textos
+		lineageTag: 1c700a41-d434-508b-860d-697cb3d7ba9c
+
 	measure 'Sin tema asignado' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0
 		formatString: #,0
 		displayFolder: Métricas

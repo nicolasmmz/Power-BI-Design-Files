@@ -84,12 +84,17 @@ def meas(name, expr, fmt, folder="Métricas"):
 M_TOTAL, M_CORREO, M_SIN, M_PCT, M_SINTEMA, M_SUB = (
     "Total de tickets", "Tickets con correo", "Tickets sin correo", "% con correo",
     "Sin tema asignado", "Subtitulo")
+M_TOPU = "Usuario con más correos"
 
 tickets = f"table Tickets\n\tlineageTag: {gid('table/Tickets')}\n\n"
 tickets += meas(M_TOTAL, "COUNTROWS ( Tickets )", "#,0")
 tickets += meas(M_CORREO, "CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0", "#,0")
 tickets += meas(M_SIN, f"[{M_TOTAL}] - [{M_CORREO}]", "#,0")
 tickets += meas(M_PCT, f"DIVIDE ( [{M_CORREO}], [{M_TOTAL}] )", "0.0%")
+tickets += meas(M_TOPU,
+    "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), \"@c\", [Tickets con correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )"
+    "\n\t\t\tRETURN IF ( ISEMPTY ( _t ), \"—\", MAXX ( _t, Tickets[SOLICITANTE] ) & \" (\" & MAXX ( _t, [@c] ) & \")\" )",
+    "", folder="Textos").replace("\t\tformatString: \n", "")
 tickets += meas(M_SINTEMA, f"CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = \"Sin tema\" ) + 0", "#,0")
 tickets += meas(M_SUB,
     "\n\t\t\t\"Período: \" & FORMAT ( MIN ( Tickets[FECHA] ), \"mmm\", \"es-ES\" ) & \" – \" & FORMAT ( MAX ( Tickets[FECHA] ), \"d mmm yyyy\", \"es-ES\" )"
@@ -284,18 +289,31 @@ visual(hid("v/subtitle"), 30, 58, 1100, 34, nz(), {
     "drillFilterOtherVisuals": True})
 
 # 3. KPI cards
-kpis = [(M_TOTAL, "Total de tickets"), (M_CORREO, "Tickets con correo"),
+kpis = [(M_TOTAL, "Total de tickets"), (M_TOPU, "Usuario con más correos"),
         (M_PCT, "% con correo"), (M_SINTEMA, "Sin tema asignado")]
 for i, (m, label) in enumerate(kpis):
     visual(hid("v/kpi/" + m), 38 + i * 470.67, 100, 432, 130, nz(), {
         "visualType": "card",
         "query": {"queryState": {"Values": {"projections": [proj_m(m, label)]}}},
-        "objects": {"labels": props(color=color(RED), fontSize=L(40), bold=L(True), labelDisplayUnits=L(1), labelPrecision=L(1 if m == M_PCT else 0)),
+        "objects": {"labels": props(color=color(RED), fontSize=L(28 if m == M_TOPU else 40), bold=L(True), labelDisplayUnits=L(1), labelPrecision=L(1 if m == M_PCT else 0)),
                     "categoryLabels": props(show=L(True), color=color("#404040"), fontSize=L(14))},
         "visualContainerObjects": {"background": props(show=L(True), color=color(GRAY_BG), transparency=L(0)),
                                    "border": props(show=L(False)), "title": props(show=L(False)),
                                    "dropShadow": props(show=L(False))},
         "drillFilterOtherVisuals": True})
+
+# 3b. Month slicer
+visual(hid("v/slicer/mes"), 1490, 14, 400, 76, nz(), {
+    "visualType": "slicer",
+    "query": {"queryState": {"Values": {"projections": [proj_c("Mes", "Calendario")]}},
+              "sortDefinition": {"sort": [{"field": column("Mes", "Calendario"), "direction": "Ascending"}], "isDefaultSort": True}},
+    "objects": {"data": props(mode=L("Dropdown")),
+                "header": props(show=L(True), text=L("Mes"), fontColor=color("#404040"), textSize=L(11)),
+                "items": props(textSize=L(12)),
+                "selection": props(selectAllCheckboxEnabled=L(True), singleSelect=L(False))},
+    "visualContainerObjects": {"background": props(show=L(False)), "border": props(show=L(False)),
+                               "title": props(show=L(False)), "dropShadow": props(show=L(False))},
+    "drillFilterOtherVisuals": True})
 
 # 4. Combo: tickets por mes + % correo
 q_corr, q_sin, q_pct = f"Tickets.{M_CORREO}", f"Tickets.{M_SIN}", f"Tickets.{M_PCT}"
@@ -348,7 +366,7 @@ visual(hid("v/users"), 30, 720, 1090, 350, nz(), {
                 "labels": props(show=L(True), color=color("#000000"), fontSize=L(10)),
                 "categoryAxis": props(show=L(True), showAxisTitle=L(False)),
                 "valueAxis": props(show=L(True), showAxisTitle=L(False), gridlineShow=L(False))},
-    "visualContainerObjects": title("Top 10 usuarios que más escriben por correo"),
+    "visualContainerObjects": title("Usuarios con más correos (Top 10)"),
     "drillFilterOtherVisuals": True},
     filters=[topn(hid("f/users"), "SOLICITANTE", "Tickets", M_CORREO)])
 
