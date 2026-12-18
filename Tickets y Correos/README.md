@@ -10,9 +10,10 @@ Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 5. Opcional: Archivo > Guardar como `.pbix`.
 
 ## Páginas
-1. **Métricas**: KPIs (total, % sobre correo, derivaciones), tickets por mes y % sobre correo, motivos (TEMA), resumen mensual.
-2. **Usuarios y solicitudes de correo**: KPIs de correo (tickets con correo, %, usuario con más correos, usuarios con solicitudes de correo), Top 10 usuarios, tipo de correo, correos por tema, detalle de tickets con correo y matriz tema → tipo de correo × mes.
-El segmentador de Mes está sincronizado entre ambas páginas.
+1. **Resumen**: correos recibidos, promedio mensual, tema principal, derivaciones; correos por mes; correos por tema; matriz tema × mes con cantidad y % del mes.
+2. **Temas en detalle**: participación 100% por mes, tendencia por tema, peso de cada tema (treemap), ranking de temas, usuarios distintos por tema.
+3. **Usuarios por tema**: usuarios que escriben, correos por usuario, usuario que más escribe; Top 15 usuarios apilado por tema; matriz usuario → tema por mes; detalle.
+Segmentadores Mes (todas las páginas) y Tema (páginas 2 y 3) sincronizados.
 
 ## Modelo
 - `Tickets` (hechos): hoja `Datos` del xlsx. TEMA vacío → "Sin tema".
@@ -20,21 +21,15 @@ El segmentador de Mes está sincronizado entre ambas páginas.
 - Auto fecha/hora desactivado.
 
 ## Definición
-Todos los tickets llegan por correo. "Sobre correo" = tickets cuyo asunto es el propio correo electrónico (DETALLE menciona "correo": claves, habilitación, bloqueos, casillas…). "Otros temas" = el resto.
+Cada ticket = un correo recibido en la casilla de la mesa de ayuda. Motivo = TEMA.
 
-## Medidas (tabla Tickets)
-| Medida | DAX |
-|---|---|
-| Total de tickets | `COUNTROWS ( Tickets )` |
-| Tickets sobre correo | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0` |
-| Tickets otros temas | `[Total de tickets] - [Tickets sobre correo]` |
-| % sobre correo | `DIVIDE ( [Tickets sobre correo], [Total de tickets] )` |
-| Derivaciones a otras áreas | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Derivaciones a otras áreas" ) + 0` |
-| Sin tema asignado | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0` |
-| Subtitulo | texto dinámico con período y fuente |
+## Medidas principales
+- Correos recibidos = `COUNTROWS ( Tickets )`
+- % del mes = `DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )`
+- % del total, Promedio mensual, Tema principal, Usuario que más escribe, Usuarios que escriben, Correos por usuario, Días promedio de atención, Derivaciones a otras áreas.
 
-## Valores esperados (control, base sin jfernandezm)
-Total 7.705 · Sobre correo 385 · 5,0% · Derivaciones a otras áreas 270 · Sin tema 100.
+## Valores de control
+Correos 7.705 · Promedio mensual 1.101 · Tema principal Accesos, VPN y Contraseñas (2.936) · Derivaciones 337.
 
 ## Columnas extra en Datos
 - `TEMA_ANTERIOR`: tema antes de la recategorización.

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "d13fdd379de25387a8df",
+  "name": "7cd7c13a9c855974a730",
   "position": {
     "x": 950,
-    "y": 720,
-    "z": 21000,
-    "height": 350,
+    "y": 255,
+    "z": 29000,
+    "height": 815,
     "width": 940,
-    "tabOrder": 21000
+    "tabOrder": 29000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -23,13 +23,13 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "TEMA"
+                  "Property": "SOLICITANTE"
                 }
               },
-              "queryRef": "Tickets.TEMA",
-              "nativeQueryRef": "TEMA",
+              "queryRef": "Tickets.SOLICITANTE",
+              "nativeQueryRef": "SOLICITANTE",
               "active": true,
-              "displayName": "Tema"
+              "displayName": "Usuario"
             },
             {
               "field": {
@@ -39,13 +39,32 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "TIPO_CORREO"
+                  "Property": "TEMA"
                 }
               },
-              "queryRef": "Tickets.TIPO_CORREO",
-              "nativeQueryRef": "TIPO_CORREO",
+              "queryRef": "Tickets.TEMA",
+              "nativeQueryRef": "TEMA",
               "active": true,
-              "displayName": "Tipo de solicitud"
+              "displayName": "Tema"
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "Correos recibidos"
+                }
+              },
+              "queryRef": "Tickets.Correos recibidos",
+              "nativeQueryRef": "Correos recibidos",
+              "displayName": "Correos"
             }
           ]
         },
@@ -64,26 +83,8 @@
               },
               "queryRef": "Calendario.MesCorto",
               "nativeQueryRef": "MesCorto",
-              "active": true
-            }
-          ]
-        },
-        "Values": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Tickets"
-                    }
-                  },
-                  "Property": "Tickets sobre correo"
-                }
-              },
-              "queryRef": "Tickets.Tickets sobre correo",
-              "nativeQueryRef": "Tickets sobre correo",
-              "displayName": "Solicitudes"
+              "active": true,
+              "displayName": "Mes"
             }
           ]
         }
@@ -98,7 +99,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Tickets sobre correo"
+                "Property": "Correos recibidos"
               }
             },
             "direction": "Descending"
@@ -150,7 +151,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -163,7 +171,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -177,6 +185,13 @@
                   }
                 }
               }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
             }
           }
         }
@@ -187,7 +202,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "10D"
                 }
               }
             },
@@ -278,7 +293,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "5D"
+                  "Value": "4D"
                 }
               }
             }
@@ -300,7 +315,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de solicitud de correo por tema y mes'"
+                  "Value": "'Usuario → tema: cuántas veces escribió (por mes)'"
                 }
               }
             },
@@ -393,62 +408,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ef326df461f25112bb29",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Tickets"
-              }
-            },
-            "Property": "ES_CORREO"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Tickets",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "ES_CORREO"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "1L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

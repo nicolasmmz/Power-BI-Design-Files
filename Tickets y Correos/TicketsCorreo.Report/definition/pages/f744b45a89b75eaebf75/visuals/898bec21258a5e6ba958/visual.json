@@ -1,12 +1,12 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "ba45d9c2fea354a8bc82",
+  "name": "898bec21258a5e6ba958",
   "position": {
-    "x": 1290,
-    "y": 255,
+    "x": 1310,
+    "y": 610,
     "z": 19000,
-    "height": 450,
-    "width": 600,
+    "height": 460,
+    "width": 580,
     "tabOrder": 19000
   },
   "visual": {
@@ -42,12 +42,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets sobre correo"
+                  "Property": "Usuarios que escriben"
                 }
               },
-              "queryRef": "Tickets.Tickets sobre correo",
-              "nativeQueryRef": "Tickets sobre correo",
-              "displayName": "Solicitudes"
+              "queryRef": "Tickets.Usuarios que escriben",
+              "nativeQueryRef": "Usuarios que escriben",
+              "displayName": "Usuarios"
             }
           ]
         }
@@ -62,7 +62,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Tickets sobre correo"
+                "Property": "Usuarios que escriben"
               }
             },
             "direction": "Descending"
@@ -196,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Solicitudes de correo por tema'"
+                  "Value": "'Usuarios distintos que escriben por tema'"
                 }
               }
             },
@@ -289,62 +289,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "112e4d92dbd05a64ba08",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Tickets"
-              }
-            },
-            "Property": "ES_CORREO"
-          }
-        },
-        "type": "Categorical",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "t",
-              "Entity": "Tickets",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "t"
-                          }
-                        },
-                        "Property": "ES_CORREO"
-                      }
-                    }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "1L"
-                        }
-                      }
-                    ]
-                  ]
-                }
-              }
-            }
-          ]
-        }
-      }
-    ]
   }
 }

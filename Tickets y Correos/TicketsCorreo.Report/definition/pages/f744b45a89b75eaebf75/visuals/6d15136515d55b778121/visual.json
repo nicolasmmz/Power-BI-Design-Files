@@ -4,10 +4,10 @@
   "position": {
     "x": 30,
     "y": 8,
-    "z": 10000,
+    "z": 11000,
     "height": 56,
     "width": 1100,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Usuarios y Solicitudes de Correo",
+                    "value": "Temas en detalle",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "28pt",

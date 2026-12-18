@@ -36,15 +36,17 @@ cols = ['SOLICITANTE','ORIGEN','CATEGORIA','TEMA','RESOLUTOR','DETALLE','FECHA',
         'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE','TIPO_CORREO']
 D = D[cols].reset_index(drop=True)
 n = len(D)
-g = D.groupby('MES').agg(Tickets=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum'),
-                         Derivaciones=('TEMA', lambda s: (s == DERIV).sum())).reset_index()
-g = pd.concat([g, pd.DataFrame([{'MES':'Total','Tickets':g.Tickets.sum(),'Tickets_sobre_correo':g.Tickets_sobre_correo.sum(),'Derivaciones':g.Derivaciones.sum()}])])
-g['% sobre correo'] = (g.Tickets_sobre_correo / g.Tickets).round(4)
-mo = D.groupby('TEMA').agg(Tickets=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum')).sort_values('Tickets', ascending=False).reset_index()
-mo['% del total'] = (mo.Tickets / n).round(4)
+g = D.groupby('MES').agg(Correos=('TEMA','size'), Derivaciones=('TEMA', lambda s: (s == DERIV).sum()), Usuarios=('SOLICITANTE','nunique')).reset_index()
+g = pd.concat([g, pd.DataFrame([{'MES':'Total','Correos':g.Correos.sum(),'Derivaciones':g.Derivaciones.sum(),'Usuarios':D.SOLICITANTE.nunique()}])])
+mo = D.groupby('TEMA').agg(Correos=('TEMA','size'), Usuarios=('SOLICITANTE','nunique')).sort_values('Correos', ascending=False).reset_index()
+mo['% del total'] = (mo.Correos / n).round(4)
 mx = pd.crosstab(D.TEMA, D.MES, margins=True, margins_name='Total').reset_index()
-t10 = D.groupby('SOLICITANTE').ES_CORREO.sum().sort_values(ascending=False, kind='stable').head(10).rename('Tickets_sobre_correo').reset_index()
-tu = D.groupby('SOLICITANTE').agg(Tickets_total=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum')).sort_values(['Tickets_sobre_correo','Tickets_total'], ascending=False).head(10).reset_index()
+mxp = pd.crosstab(D.TEMA, D.MES, normalize='columns').round(4); mxp['Total'] = (D.TEMA.value_counts(normalize=True)).round(4); mxp = mxp.reset_index()
+mxp.columns = ['TEMA'] + ['% ' + str(c) for c in mxp.columns[1:]]
+tu = D.groupby('SOLICITANTE').agg(Correos=('TEMA','size'), Temas_distintos=('TEMA','nunique'),
+       Tema_mas_frecuente=('TEMA', lambda s: s.value_counts().index[0])).sort_values('Correos', ascending=False).head(50).reset_index()
+ut = D.groupby(['SOLICITANTE','TEMA']).size().rename('Correos').reset_index().sort_values(['SOLICITANTE','Correos'], ascending=[True, False])
+ut['Total_usuario'] = ut.groupby('SOLICITANTE').Correos.transform('sum'); ut = ut.sort_values(['Total_usuario','SOLICITANTE','Correos'], ascending=[False, True, False]).drop(columns='Total_usuario')
 cam = pd.crosstab(D.TEMA_ANTERIOR, D.TEMA).stack().rename('Tickets').reset_index().query('Tickets>0 and TEMA_ANTERIOR=="Sin tema"').sort_values('Tickets', ascending=False)
 cam = cam.rename(columns={'TEMA':'TEMA_NUEVO'})
 der = D[D.TEMA == DERIV][['FECHA','SOLICITANTE','DETALLE','PALABRA_CLAVE','MES']].sort_values('FECHA')
@@ -75,13 +77,9 @@ kw_rows = [{'ORIGEN_REGLA':'Parámetros usuario','CODIGO':c,'TEMA':CODTEMA[c],'P
 kw_rows += [{'ORIGEN_REGLA':'Derivación (no TI)','CODIGO':'','TEMA':DERIV,'PALABRA':x} for x in DERIV_RX]
 kw_rows += [{'ORIGEN_REGLA':'Complementaria','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in SUPP for x in xs]
 kw = pd.DataFrame(kw_rows)
-C = D[D.ES_CORREO == 1]
-tc = C.groupby('TIPO_CORREO').size().sort_values(ascending=False).rename('Solicitudes').reset_index(); tc['% de solicitudes'] = (tc.Solicitudes / len(C)).round(4)
-tct = pd.crosstab(C.TEMA, C.TIPO_CORREO, margins=True, margins_name='Total').reset_index()
-tcm = pd.crosstab(C.TIPO_CORREO, C.MES, margins=True, margins_name='Total').reset_index()
 kw = pd.concat([kw, pd.DataFrame([{'ORIGEN_REGLA':'Tipo de correo','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in TIPOS for x in xs])])
-sheets = [('Datos', D), ('Catalogo_Temas', cat), ('Tickets_por_mes', g), ('Motivos', mo), ('Motivo_x_mes', mx),
-          ('Top10_correo', t10), ('Top10_usuarios_total', tu), ('Tipos_correo', tc), ('Tipo_correo_x_tema', tct), ('Tipo_correo_x_mes', tcm), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
+sheets = [('Datos', D), ('Catalogo_Temas', cat), ('Correos_por_mes', g), ('Correos_por_tema', mo), ('Tema_x_mes', mx), ('Tema_x_mes_%', mxp),
+          ('Top50_usuarios', tu), ('Usuario_x_tema', ut), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
           ('Sin_tema_restante', sint), ('Reglas_Palabras_Clave', kw)]
 wb = Workbook(); wb.remove(wb.active)
 for name, df in sheets:
@@ -100,5 +98,5 @@ for name, df in sheets:
     if len(df):
         ws.auto_filter.ref = ws.dimensions
 wb.save(OUT)
-print(n, 'filas'); print(mo.to_string()); print(g.to_string()); print(t10.head(3).to_string())
+print(n, 'filas'); print(mo.to_string()); print(g.to_string()); print(tu.head(3).to_string())
 print(D.METODO_TEMA.value_counts().to_string())

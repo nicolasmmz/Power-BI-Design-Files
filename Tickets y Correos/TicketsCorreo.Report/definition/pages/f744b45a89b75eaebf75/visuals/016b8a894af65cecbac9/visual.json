@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "ec6dcb10d0f1547aaead",
+  "name": "016b8a894af65cecbac9",
   "position": {
-    "x": 1140,
-    "y": 720,
-    "z": 9000,
-    "height": 350,
-    "width": 750,
-    "tabOrder": 9000
+    "x": 650,
+    "y": 610,
+    "z": 18000,
+    "height": 460,
+    "width": 640,
+    "tabOrder": 18000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "Tickets"
                     }
                   },
-                  "Property": "MesCorto"
+                  "Property": "TEMA"
                 }
               },
-              "queryRef": "Calendario.MesCorto",
-              "nativeQueryRef": "MesCorto",
-              "displayName": "Mes"
+              "queryRef": "Tickets.TEMA",
+              "nativeQueryRef": "TEMA",
+              "displayName": "Tema"
             },
             {
               "field": {
@@ -38,12 +38,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Total de tickets"
+                  "Property": "Correos recibidos"
                 }
               },
-              "queryRef": "Tickets.Total de tickets",
-              "nativeQueryRef": "Total de tickets",
-              "displayName": "Tickets"
+              "queryRef": "Tickets.Correos recibidos",
+              "nativeQueryRef": "Correos recibidos",
+              "displayName": "Correos"
             },
             {
               "field": {
@@ -53,12 +53,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets sobre correo"
+                  "Property": "% del total"
                 }
               },
-              "queryRef": "Tickets.Tickets sobre correo",
-              "nativeQueryRef": "Tickets sobre correo",
-              "displayName": "Sobre correo"
+              "queryRef": "Tickets.% del total",
+              "nativeQueryRef": "% del total",
+              "displayName": "% del total"
             },
             {
               "field": {
@@ -68,12 +68,27 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% sobre correo"
+                  "Property": "Promedio mensual"
                 }
               },
-              "queryRef": "Tickets.% sobre correo",
-              "nativeQueryRef": "% sobre correo",
-              "displayName": "% sobre correo"
+              "queryRef": "Tickets.Promedio mensual",
+              "nativeQueryRef": "Promedio mensual",
+              "displayName": "Prom. mensual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "Usuarios que escriben"
+                }
+              },
+              "queryRef": "Tickets.Usuarios que escriben",
+              "nativeQueryRef": "Usuarios que escriben",
+              "displayName": "Usuarios"
             }
           ]
         }
@@ -82,16 +97,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendario"
+                    "Entity": "Tickets"
                   }
                 },
-                "Property": "MesCorto"
+                "Property": "Correos recibidos"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
@@ -255,13 +270,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "230D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Calendario.MesCorto"
+            "metadata": "Tickets.TEMA"
           }
         },
         {
@@ -269,13 +284,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "90D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Tickets.Total de tickets"
+            "metadata": "Tickets.Correos recibidos"
           }
         },
         {
@@ -283,13 +298,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "90D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Tickets.Tickets sobre correo"
+            "metadata": "Tickets.% del total"
           }
         },
         {
@@ -297,13 +312,27 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "170D"
+                  "Value": "110D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "Tickets.% sobre correo"
+            "metadata": "Tickets.Promedio mensual"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "90D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Tickets.Usuarios que escriben"
           }
         }
       ],
@@ -332,7 +361,7 @@
             }
           },
           "selector": {
-            "metadata": "Calendario.MesCorto"
+            "metadata": "Tickets.Correos recibidos"
           }
         },
         {
@@ -346,7 +375,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Total de tickets"
+            "metadata": "Tickets.% del total"
           }
         },
         {
@@ -360,7 +389,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Tickets sobre correo"
+            "metadata": "Tickets.Promedio mensual"
           }
         },
         {
@@ -374,7 +403,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.% sobre correo"
+            "metadata": "Tickets.Usuarios que escriben"
           }
         }
       ]
@@ -393,7 +422,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Resumen mensual'"
+                  "Value": "'Ranking de temas'"
                 }
               }
             },

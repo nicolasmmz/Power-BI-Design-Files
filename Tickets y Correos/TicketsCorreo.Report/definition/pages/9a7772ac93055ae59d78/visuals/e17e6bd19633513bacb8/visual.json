@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "e17e6bd19633513bacb8",
   "position": {
-    "x": 660.6666666666666,
+    "x": 505.0,
     "y": 100,
     "z": 5000,
     "height": 130,
-    "width": 598.6666666666666,
+    "width": 443.0,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% sobre correo"
+                  "Property": "Promedio mensual"
                 }
               },
-              "queryRef": "Tickets.% sobre correo",
-              "nativeQueryRef": "% sobre correo",
-              "displayName": "% sobre correo electrónico"
+              "queryRef": "Tickets.Promedio mensual",
+              "nativeQueryRef": "Promedio mensual",
+              "displayName": "Promedio mensual"
             }
           ]
         }
@@ -73,7 +73,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "0D"
                 }
               }
             }

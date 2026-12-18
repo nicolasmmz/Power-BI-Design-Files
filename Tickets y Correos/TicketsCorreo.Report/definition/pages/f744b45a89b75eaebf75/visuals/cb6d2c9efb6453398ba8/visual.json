@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "db098a6f00d8570e95b9",
+  "name": "cb6d2c9efb6453398ba8",
   "position": {
     "x": 30,
-    "y": 255,
-    "z": 7000,
-    "height": 815,
-    "width": 1090,
-    "tabOrder": 7000
+    "y": 110,
+    "z": 15000,
+    "height": 480,
+    "width": 1120,
+    "tabOrder": 15000
   },
   "visual": {
-    "visualType": "lineStackedColumnComboChart",
+    "visualType": "hundredPercentStackedColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -42,46 +42,31 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets sobre correo"
+                  "Property": "Correos recibidos"
                 }
               },
-              "queryRef": "Tickets.Tickets sobre correo",
-              "nativeQueryRef": "Tickets sobre correo",
-              "displayName": "Sobre correo"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Tickets"
-                    }
-                  },
-                  "Property": "Tickets otros temas"
-                }
-              },
-              "queryRef": "Tickets.Tickets otros temas",
-              "nativeQueryRef": "Tickets otros temas",
-              "displayName": "Otros temas"
+              "queryRef": "Tickets.Correos recibidos",
+              "nativeQueryRef": "Correos recibidos",
+              "displayName": "Correos"
             }
           ]
         },
-        "Y2": {
+        "Series": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% sobre correo"
+                  "Property": "TEMA"
                 }
               },
-              "queryRef": "Tickets.% sobre correo",
-              "nativeQueryRef": "% sobre correo",
-              "displayName": "% sobre correo"
+              "queryRef": "Tickets.TEMA",
+              "nativeQueryRef": "TEMA",
+              "active": true
             }
           ]
         }
@@ -106,163 +91,13 @@
       }
     },
     "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#AB0F0F'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.Tickets sobre correo"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9D9D9'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.Tickets otros temas"
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F4E79'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.% sobre correo"
-          }
-        }
-      ],
       "labels": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F4E79'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
                   "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.Tickets sobre correo"
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.Tickets otros temas"
-          }
-        },
-        {
-          "properties": {
-            "showSeries": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Tickets.% sobre correo"
-          }
-        }
-      ],
-      "totals": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
                 }
               }
             },
@@ -276,31 +111,18 @@
                   }
                 }
               }
-            }
-          }
-        }
-      ],
-      "lineStyles": [
-        {
-          "properties": {
-            "strokeWidth": {
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "3D"
+                  "Value": "10D"
                 }
               }
             },
-            "showMarker": {
+            "labelDisplayUnits": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "markerSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "6D"
+                  "Value": "1D"
                 }
               }
             }
@@ -320,7 +142,7 @@
             "position": {
               "expr": {
                 "Literal": {
-                  "Value": "'BottomCenter'"
+                  "Value": "'Right'"
                 }
               }
             },
@@ -328,6 +150,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -371,13 +200,6 @@
                 }
               }
             },
-            "secShow": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
@@ -403,7 +225,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tickets por mes y % sobre correo electrónico'"
+                  "Value": "'Participación de cada tema por mes (100%)'"
                 }
               }
             },

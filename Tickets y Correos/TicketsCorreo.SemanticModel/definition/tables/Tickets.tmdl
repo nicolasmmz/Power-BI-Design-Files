@@ -1,41 +1,57 @@
 table Tickets
 	lineageTag: d86b0b3a-c14d-59a5-86ba-51e71c45efa8
 
-	measure 'Total de tickets' = COUNTROWS ( Tickets )
+	measure 'Correos recibidos' = COUNTROWS ( Tickets )
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: 73494fe8-5b50-5d85-ad42-558d80048c32
+		lineageTag: 1266b539-49fa-5eb3-8251-ab80c00af608
 
-	measure 'Tickets sobre correo' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0
-		formatString: #,0
-		displayFolder: Métricas
-		lineageTag: 8caff16b-38a2-52eb-a3f7-1738dc2b4b15
-
-	measure 'Tickets otros temas' = [Total de tickets] - [Tickets sobre correo]
-		formatString: #,0
-		displayFolder: Métricas
-		lineageTag: 56ae5d86-d4f8-5c27-936e-d0b9b18f7003
-
-	measure '% sobre correo' = DIVIDE ( [Tickets sobre correo], [Total de tickets] )
+	measure '% del mes' = DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )
 		formatString: 0.0%
 		displayFolder: Métricas
-		lineageTag: 552732f9-bf58-5760-a4d5-4f45cc03150f
+		lineageTag: 451c43fe-7f96-5754-81ab-7420e732713f
 
-	measure 'Usuario con más solicitudes de correo' = 
-			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Tickets sobre correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
-			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[SOLICITANTE] ) & " (" & MAXX ( _t, [@c] ) & ")" )
+	measure '% del total' = DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], ALLSELECTED ( Tickets[TEMA] ), ALLSELECTED ( Tickets[SOLICITANTE] ) ) )
+		formatString: 0.0%
+		displayFolder: Métricas
+		lineageTag: 93bc7a57-01d6-5fab-a05f-ab2ee8c1c9af
+
+	measure 'Promedio mensual' = AVERAGEX ( VALUES ( Calendario[AnioMes] ), [Correos recibidos] )
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: 6a834cea-8304-5c48-9a24-9142a395263c
+
+	measure 'Tema principal' = 
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[TEMA] ), "@c", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[TEMA], ASC )
+			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[TEMA] ) & " (" & FORMAT ( MAXX ( _t, [@c] ), "#,0" ) & ")" )
 		displayFolder: Textos
-		lineageTag: 4a61661d-94fb-51f8-8220-60b253a9b4af
+		lineageTag: 423da114-4e0b-5d75-bc1c-e5257fdca2c0
+
+	measure 'Usuario que más escribe' = 
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
+			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[SOLICITANTE] ) & " (" & FORMAT ( MAXX ( _t, [@c] ), "#,0" ) & ")" )
+		displayFolder: Textos
+		lineageTag: de33febd-4624-5605-ba5b-5916e63a4ed5
 
 	measure 'Derivaciones a otras áreas' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Derivaciones a otras áreas" ) + 0
 		formatString: #,0
 		displayFolder: Métricas
 		lineageTag: 7e7c1e89-0722-5f23-bfaf-408b2c993114
 
-	measure 'Usuarios con solicitudes de correo' = CALCULATE ( DISTINCTCOUNT ( Tickets[SOLICITANTE] ), Tickets[ES_CORREO] = 1 ) + 0
+	measure 'Usuarios que escriben' = DISTINCTCOUNT ( Tickets[SOLICITANTE] ) + 0
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: f5a34964-e4da-5274-823a-8708387b3190
+		lineageTag: 4ffba15b-0a8f-58da-ae2a-c6048e70adbd
+
+	measure 'Correos por usuario' = DIVIDE ( [Correos recibidos], [Usuarios que escriben] )
+		formatString: #,0.0
+		displayFolder: Métricas
+		lineageTag: 5bd6aa21-c2ee-5421-9b0e-53183dfefa57
+
+	measure 'Días promedio de atención' = AVERAGE ( Tickets[DIAS] )
+		formatString: #,0.0
+		displayFolder: Métricas
+		lineageTag: 413ae14c-2d77-57f1-be1f-316bcf8cf75d
 
 	measure 'Sin tema asignado' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0
 		formatString: #,0
@@ -44,7 +60,7 @@ table Tickets
 
 	measure Subtitulo = 
 			"Período: " & FORMAT ( MIN ( Tickets[FECHA] ), "mmm", "es-ES" ) & " – " & FORMAT ( MAX ( Tickets[FECHA] ), "d mmm yyyy", "es-ES" )
-				& "  ·  Fuente: metricas_tickets_correo.xlsx  ·  Sobre correo = el DETALLE menciona ""correo"""
+				& "  ·  Cada ticket = un correo recibido en la casilla de la mesa de ayuda  ·  Motivo = TEMA"
 		displayFolder: Textos
 		lineageTag: 9aaa8d73-0b82-52c1-bd46-6a74fa6cb87f
 
@@ -111,7 +127,7 @@ table Tickets
 		dataType: int64
 		formatString: 0
 		lineageTag: 7869aebf-386d-5b20-bc04-7000eabb8caf
-		summarizeBy: sum
+		summarizeBy: average
 		sourceColumn: DIAS
 
 		annotation SummarizationSetBy = Automatic

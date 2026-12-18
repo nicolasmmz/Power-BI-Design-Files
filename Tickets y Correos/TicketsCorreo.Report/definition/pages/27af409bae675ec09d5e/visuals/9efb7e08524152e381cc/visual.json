@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "78d49837afff593ea996",
+  "name": "9efb7e08524152e381cc",
   "position": {
     "x": 30,
     "y": 255,
-    "z": 17000,
-    "height": 450,
-    "width": 600,
-    "tabOrder": 17000
+    "z": 28000,
+    "height": 440,
+    "width": 900,
+    "tabOrder": 28000
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "stackedBarChart",
     "query": {
       "queryState": {
         "Category": {
@@ -32,6 +32,25 @@
             }
           ]
         },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Tickets"
+                    }
+                  },
+                  "Property": "TEMA"
+                }
+              },
+              "queryRef": "Tickets.TEMA",
+              "nativeQueryRef": "TEMA",
+              "active": true
+            }
+          ]
+        },
         "Y": {
           "projections": [
             {
@@ -42,12 +61,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets sobre correo"
+                  "Property": "Correos recibidos"
                 }
               },
-              "queryRef": "Tickets.Tickets sobre correo",
-              "nativeQueryRef": "Tickets sobre correo",
-              "displayName": "Solicitudes"
+              "queryRef": "Tickets.Correos recibidos",
+              "nativeQueryRef": "Correos recibidos",
+              "displayName": "Correos"
             }
           ]
         }
@@ -62,7 +81,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Tickets sobre correo"
+                "Property": "Correos recibidos"
               }
             },
             "direction": "Descending"
@@ -72,24 +91,7 @@
       }
     },
     "objects": {
-      "dataPoint": [
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F4E79'"
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      ],
-      "labels": [
+      "legend": [
         {
           "properties": {
             "show": {
@@ -99,14 +101,37 @@
                 }
               }
             },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#000000'"
-                    }
-                  }
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
+            },
+            "showTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "totals": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -114,13 +139,6 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }
@@ -141,13 +159,6 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "maxMarginFactor": {
-              "expr": {
-                "Literal": {
-                  "Value": "35D"
                 }
               }
             }
@@ -196,7 +207,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Usuarios con más solicitudes de correo (Top 10)'"
+                  "Value": "'Top 15 usuarios y temas por los que escriben'"
                 }
               }
             },
@@ -293,7 +304,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "976c18bc7a7955d6b3d9",
+        "name": "6b1176acc79851f79a4f",
         "field": {
           "Column": {
             "Expression": {
@@ -345,12 +356,12 @@
                                 "Source": "t"
                               }
                             },
-                            "Property": "Tickets sobre correo"
+                            "Property": "Correos recibidos"
                           }
                         }
                       }
                     ],
-                    "Top": 10
+                    "Top": 15
                   }
                 }
               }

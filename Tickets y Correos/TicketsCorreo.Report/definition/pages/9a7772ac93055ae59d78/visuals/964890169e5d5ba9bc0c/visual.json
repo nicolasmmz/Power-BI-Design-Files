@@ -6,7 +6,7 @@
     "y": 100,
     "z": 4000,
     "height": 130,
-    "width": 598.6666666666666,
+    "width": 443.0,
     "tabOrder": 4000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Total de tickets"
+                  "Property": "Correos recibidos"
                 }
               },
-              "queryRef": "Tickets.Total de tickets",
-              "nativeQueryRef": "Total de tickets",
-              "displayName": "Total de tickets"
+              "queryRef": "Tickets.Correos recibidos",
+              "nativeQueryRef": "Correos recibidos",
+              "displayName": "Correos recibidos"
             }
           ]
         }

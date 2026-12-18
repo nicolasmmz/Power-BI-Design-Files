@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "4d96da49b86b5a8c99c2",
+  "name": "dabbfdb0a2755889990b",
   "position": {
     "x": 505.0,
     "y": 100,
-    "z": 14000,
+    "z": 25000,
     "height": 130,
     "width": 443.0,
-    "tabOrder": 14000
+    "tabOrder": 25000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% sobre correo"
+                  "Property": "Correos por usuario"
                 }
               },
-              "queryRef": "Tickets.% sobre correo",
-              "nativeQueryRef": "% sobre correo",
-              "displayName": "% sobre correo electrónico"
+              "queryRef": "Tickets.Correos por usuario",
+              "nativeQueryRef": "Correos por usuario",
+              "displayName": "Correos por usuario"
             }
           ]
         }

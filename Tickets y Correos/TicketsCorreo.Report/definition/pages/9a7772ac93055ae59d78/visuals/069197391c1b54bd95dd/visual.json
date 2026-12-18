@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "069197391c1b54bd95dd",
   "position": {
-    "x": 1283.3333333333333,
+    "x": 972.0,
     "y": 100,
     "z": 6000,
     "height": 130,
-    "width": 598.6666666666666,
+    "width": 443.0,
     "tabOrder": 6000
   },
   "visual": {
@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Derivaciones a otras áreas"
+                  "Property": "Tema principal"
                 }
               },
-              "queryRef": "Tickets.Derivaciones a otras áreas",
-              "nativeQueryRef": "Derivaciones a otras áreas",
-              "displayName": "Derivaciones a otras áreas"
+              "queryRef": "Tickets.Tema principal",
+              "nativeQueryRef": "Tema principal",
+              "displayName": "Tema principal"
             }
           ]
         }
@@ -52,7 +52,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "40D"
+                  "Value": "22D"
                 }
               }
             },

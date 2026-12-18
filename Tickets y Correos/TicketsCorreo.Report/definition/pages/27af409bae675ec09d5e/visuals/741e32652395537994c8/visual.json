@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "ce030d91db8854b0b878",
+  "name": "741e32652395537994c8",
   "position": {
-    "x": 1439.0,
+    "x": 38.0,
     "y": 100,
-    "z": 16000,
+    "z": 24000,
     "height": 130,
     "width": 443.0,
-    "tabOrder": 16000
+    "tabOrder": 24000
   },
   "visual": {
     "visualType": "card",
@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Usuarios con solicitudes de correo"
+                  "Property": "Usuarios que escriben"
                 }
               },
-              "queryRef": "Tickets.Usuarios con solicitudes de correo",
-              "nativeQueryRef": "Usuarios con solicitudes de correo",
-              "displayName": "Usuarios con solicitudes de correo"
+              "queryRef": "Tickets.Usuarios que escriben",
+              "nativeQueryRef": "Usuarios que escriben",
+              "displayName": "Usuarios que escriben"
             }
           ]
         }
