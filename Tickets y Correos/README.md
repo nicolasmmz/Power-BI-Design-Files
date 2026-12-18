@@ -9,6 +9,11 @@ Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 4. Cerrar y aplicar / Actualizar.
 5. Opcional: Archivo > Guardar como `.pbix`.
 
+## Páginas
+1. **Métricas**: KPIs (total, % con correo, derivaciones), tickets por mes y % con correo, motivos (TEMA), resumen mensual.
+2. **Usuarios y correos**: KPIs de correo (tickets con correo, %, usuario con más correos, usuarios que escriben por correo), Top 10 usuarios, tipo de correo, correos por tema, detalle de tickets con correo y matriz tema → tipo de correo × mes.
+El segmentador de Mes está sincronizado entre ambas páginas.
+
 ## Modelo
 - `Tickets` (hechos): hoja `Datos` del xlsx. TEMA vacío → "Sin tema".
 - `Calendario` (dimensión, tabla DAX): mes inicial a fin de mes final de `Tickets[FECHA]`. Relación 1:* `Calendario[Fecha]` → `Tickets[FECHA]`.
@@ -30,4 +35,5 @@ Total 7.705 · Con correo 385 · 5,0% · Derivaciones a otras áreas 270 · Sin 
 
 ## Columnas extra en Datos
 - `TEMA_ANTERIOR`: tema antes de la recategorización.
+- `TIPO_CORREO`: tipo de solicitud de correo (solo tickets con correo), por palabras clave.
 - `METODO_TEMA`: Original / Modelo por similitud / Palabra clave (parámetros usuario) / Palabra clave complementaria / Derivación a otra área / Sin información suficiente.

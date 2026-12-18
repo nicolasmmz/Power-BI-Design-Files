@@ -3,6 +3,7 @@ import pandas as pd
 from recat import recat
 from kw import RAW, TEMA as CODTEMA
 from kw2 import DERIV_RX, SUPP, DERIV
+from tipocorreo import tipo_correo, TIPOS
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.utils import get_column_letter
@@ -29,9 +30,10 @@ D.loc[m3, 'TEMA'] = 'Logística y Despacho SOLPED'; D.loc[m3, 'METODO_TEMA'] = '
 mr = D.TEMA == 'Sin tema'
 D.loc[mr, 'TEMA'] = DERIV; D.loc[mr, 'METODO_TEMA'] = 'Derivación (sin información, decisión usuario)'
 print('override 0003:', int(m3.sum()), ' sin tema -> derivación:', int(mr.sum()))
+D['TIPO_CORREO'] = [tipo_correo(t) if e == 1 else None for t, e in zip(D.DETALLE, D.ES_CORREO)]
 D['FECHA'] = pd.to_datetime(D.FECHA).dt.date
 cols = ['SOLICITANTE','ORIGEN','CATEGORIA','TEMA','RESOLUTOR','DETALLE','FECHA','DIAS','ESTADO','ARCHIVO_ORIGEN','MES','ES_CORREO',
-        'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE']
+        'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE','TIPO_CORREO']
 D = D[cols].reset_index(drop=True)
 n = len(D)
 g = D.groupby('MES').agg(Tickets=('TEMA','size'), Tickets_correo=('ES_CORREO','sum'),
@@ -73,8 +75,13 @@ kw_rows = [{'ORIGEN_REGLA':'Parámetros usuario','CODIGO':c,'TEMA':CODTEMA[c],'P
 kw_rows += [{'ORIGEN_REGLA':'Derivación (no TI)','CODIGO':'','TEMA':DERIV,'PALABRA':x} for x in DERIV_RX]
 kw_rows += [{'ORIGEN_REGLA':'Complementaria','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in SUPP for x in xs]
 kw = pd.DataFrame(kw_rows)
+C = D[D.ES_CORREO == 1]
+tc = C.groupby('TIPO_CORREO').size().sort_values(ascending=False).rename('Correos').reset_index(); tc['% de correos'] = (tc.Correos / len(C)).round(4)
+tct = pd.crosstab(C.TEMA, C.TIPO_CORREO, margins=True, margins_name='Total').reset_index()
+tcm = pd.crosstab(C.TIPO_CORREO, C.MES, margins=True, margins_name='Total').reset_index()
+kw = pd.concat([kw, pd.DataFrame([{'ORIGEN_REGLA':'Tipo de correo','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in TIPOS for x in xs])])
 sheets = [('Datos', D), ('Catalogo_Temas', cat), ('Tickets_por_mes', g), ('Motivos', mo), ('Motivo_x_mes', mx),
-          ('Top10_correo', t10), ('Top10_usuarios_total', tu), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
+          ('Top10_correo', t10), ('Top10_usuarios_total', tu), ('Tipos_correo', tc), ('Tipo_correo_x_tema', tct), ('Tipo_correo_x_mes', tcm), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
           ('Sin_tema_restante', sint), ('Reglas_Palabras_Clave', kw)]
 wb = Workbook(); wb.remove(wb.active)
 for name, df in sheets:
