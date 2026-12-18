@@ -21,9 +21,13 @@ Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 | Tickets con correo | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0` |
 | Tickets sin correo | `[Total de tickets] - [Tickets con correo]` |
 | % con correo | `DIVIDE ( [Tickets con correo], [Total de tickets] )` |
+| Derivaciones a otras áreas | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Derivaciones a otras áreas" ) + 0` |
 | Sin tema asignado | `CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0` |
 | Subtitulo | texto dinámico con período y fuente |
 
-## Valores esperados (control)
-Total 6.755 · Con correo 340 · 5,0% · Sin tema 1.375.
-Por mes: Jun 1.098/53 · Jul 1.258/45 · Ago 1.254/65 · Sep 1.282/64 · Oct 1.196/73 · Nov 667/40.
+## Valores esperados (control, base sin jfernandezm)
+Total 7.705 · Con correo 385 · 5,0% · Derivaciones a otras áreas 270 · Sin tema 100.
+
+## Columnas extra en Datos
+- `TEMA_ANTERIOR`: tema antes de la recategorización.
+- `METODO_TEMA`: Original / Modelo por similitud / Palabra clave (parámetros usuario) / Palabra clave complementaria / Derivación a otra área / Sin información suficiente.

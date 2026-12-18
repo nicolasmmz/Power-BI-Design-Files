@@ -27,6 +27,11 @@ table Tickets
 		displayFolder: Textos
 		lineageTag: 1c700a41-d434-508b-860d-697cb3d7ba9c
 
+	measure 'Derivaciones a otras áreas' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Derivaciones a otras áreas" ) + 0
+		formatString: #,0
+		displayFolder: Métricas
+		lineageTag: 7e7c1e89-0722-5f23-bfaf-408b2c993114
+
 	measure 'Sin tema asignado' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0
 		formatString: #,0
 		displayFolder: Métricas
@@ -131,6 +136,22 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
+	column TEMA_ANTERIOR
+		dataType: string
+		lineageTag: 0fd6bceb-1d6e-5339-b882-53cbf258a430
+		summarizeBy: none
+		sourceColumn: TEMA_ANTERIOR
+
+		annotation SummarizationSetBy = Automatic
+
+	column METODO_TEMA
+		dataType: string
+		lineageTag: 519084e5-611b-5b35-bede-924b64242618
+		summarizeBy: none
+		sourceColumn: METODO_TEMA
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Tickets = m
 		mode: import
 		source =
@@ -138,8 +159,8 @@ table Tickets
 				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
 				    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 				    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
-				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO"}),
-				    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}}),
+				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA"}, MissingField.UseNull),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}}),
 				    TemaVacio = Table.ReplaceValue(Tipos, each [TEMA], each if [TEMA] = null or Text.Trim([TEMA]) = "" then "Sin tema" else [TEMA], Replacer.ReplaceValue, {"TEMA"})
 				in
 				    TemaVacio

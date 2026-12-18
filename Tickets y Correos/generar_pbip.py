@@ -85,6 +85,7 @@ M_TOTAL, M_CORREO, M_SIN, M_PCT, M_SINTEMA, M_SUB = (
     "Total de tickets", "Tickets con correo", "Tickets sin correo", "% con correo",
     "Sin tema asignado", "Subtitulo")
 M_TOPU = "Usuario con más correos"
+M_DERIV = "Derivaciones a otras áreas"
 
 tickets = f"table Tickets\n\tlineageTag: {gid('table/Tickets')}\n\n"
 tickets += meas(M_TOTAL, "COUNTROWS ( Tickets )", "#,0")
@@ -95,6 +96,7 @@ tickets += meas(M_TOPU,
     "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), \"@c\", [Tickets con correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )"
     "\n\t\t\tRETURN IF ( ISEMPTY ( _t ), \"—\", MAXX ( _t, Tickets[SOLICITANTE] ) & \" (\" & MAXX ( _t, [@c] ) & \")\" )",
     "", folder="Textos").replace("\t\tformatString: \n", "")
+tickets += meas(M_DERIV, "CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = \"Derivaciones a otras áreas\" ) + 0", "#,0")
 tickets += meas(M_SINTEMA, f"CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = \"Sin tema\" ) + 0", "#,0")
 tickets += meas(M_SUB,
     "\n\t\t\t\"Período: \" & FORMAT ( MIN ( Tickets[FECHA] ), \"mmm\", \"es-ES\" ) & \" – \" & FORMAT ( MAX ( Tickets[FECHA] ), \"d mmm yyyy\", \"es-ES\" )"
@@ -106,7 +108,8 @@ for name, dt, fmt, summ in [
         ("RESOLUTOR", "string", None, "none"), ("DETALLE", "string", None, "none"),
         ("FECHA", "dateTime", "Short Date", "none"), ("DIAS", "int64", "0", "sum"),
         ("ESTADO", "string", None, "none"), ("MES", "string", None, "none"),
-        ("ES_CORREO", "int64", "0", "sum")]:
+        ("ES_CORREO", "int64", "0", "sum"),
+        ("TEMA_ANTERIOR", "string", None, "none"), ("METODO_TEMA", "string", None, "none")]:
     tickets += col("Tickets", name, dt, fmt, summ)
 tickets += """\tpartition Tickets = m
 \t\tmode: import
@@ -115,8 +118,8 @@ tickets += """\tpartition Tickets = m
 \t\t\t\t    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
 \t\t\t\t    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 \t\t\t\t    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
-\t\t\t\t    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO"}),
-\t\t\t\t    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}}),
+\t\t\t\t    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA"}, MissingField.UseNull),
+\t\t\t\t    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}}),
 \t\t\t\t    TemaVacio = Table.ReplaceValue(Tipos, each [TEMA], each if [TEMA] = null or Text.Trim([TEMA]) = "" then "Sin tema" else [TEMA], Replacer.ReplaceValue, {"TEMA"})
 \t\t\t\tin
 \t\t\t\t    TemaVacio
@@ -290,7 +293,7 @@ visual(hid("v/subtitle"), 30, 58, 1100, 34, nz(), {
 
 # 3. KPI cards
 kpis = [(M_TOTAL, "Total de tickets"), (M_TOPU, "Usuario con más correos"),
-        (M_PCT, "% con correo"), (M_SINTEMA, "Sin tema asignado")]
+        (M_PCT, "% con correo"), (M_DERIV, "Derivaciones a otras áreas")]
 for i, (m, label) in enumerate(kpis):
     visual(hid("v/kpi/" + m), 38 + i * 470.67, 100, 432, 130, nz(), {
         "visualType": "card",
