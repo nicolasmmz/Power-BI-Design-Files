@@ -45,7 +45,7 @@
               "queryRef": "Tickets.TIPO_CORREO",
               "nativeQueryRef": "TIPO_CORREO",
               "active": true,
-              "displayName": "Tipo de correo"
+              "displayName": "Tipo de solicitud"
             }
           ]
         },
@@ -78,12 +78,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets con correo"
+                  "Property": "Tickets sobre correo"
                 }
               },
-              "queryRef": "Tickets.Tickets con correo",
-              "nativeQueryRef": "Tickets con correo",
-              "displayName": "Correos"
+              "queryRef": "Tickets.Tickets sobre correo",
+              "nativeQueryRef": "Tickets sobre correo",
+              "displayName": "Solicitudes"
             }
           ]
         }
@@ -98,7 +98,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Tickets con correo"
+                "Property": "Tickets sobre correo"
               }
             },
             "direction": "Descending"
@@ -300,7 +300,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tipo de correo por tema y mes'"
+                  "Value": "'Tipo de solicitud de correo por tema y mes'"
                 }
               }
             },

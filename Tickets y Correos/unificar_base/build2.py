@@ -36,15 +36,15 @@ cols = ['SOLICITANTE','ORIGEN','CATEGORIA','TEMA','RESOLUTOR','DETALLE','FECHA',
         'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE','TIPO_CORREO']
 D = D[cols].reset_index(drop=True)
 n = len(D)
-g = D.groupby('MES').agg(Tickets=('TEMA','size'), Tickets_correo=('ES_CORREO','sum'),
+g = D.groupby('MES').agg(Tickets=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum'),
                          Derivaciones=('TEMA', lambda s: (s == DERIV).sum())).reset_index()
-g = pd.concat([g, pd.DataFrame([{'MES':'Total','Tickets':g.Tickets.sum(),'Tickets_correo':g.Tickets_correo.sum(),'Derivaciones':g.Derivaciones.sum()}])])
-g['% correo'] = (g.Tickets_correo / g.Tickets).round(4)
-mo = D.groupby('TEMA').agg(Tickets=('TEMA','size'), Tickets_correo=('ES_CORREO','sum')).sort_values('Tickets', ascending=False).reset_index()
+g = pd.concat([g, pd.DataFrame([{'MES':'Total','Tickets':g.Tickets.sum(),'Tickets_sobre_correo':g.Tickets_sobre_correo.sum(),'Derivaciones':g.Derivaciones.sum()}])])
+g['% sobre correo'] = (g.Tickets_sobre_correo / g.Tickets).round(4)
+mo = D.groupby('TEMA').agg(Tickets=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum')).sort_values('Tickets', ascending=False).reset_index()
 mo['% del total'] = (mo.Tickets / n).round(4)
 mx = pd.crosstab(D.TEMA, D.MES, margins=True, margins_name='Total').reset_index()
-t10 = D.groupby('SOLICITANTE').ES_CORREO.sum().sort_values(ascending=False, kind='stable').head(10).rename('Tickets_correo').reset_index()
-tu = D.groupby('SOLICITANTE').agg(Tickets_total=('TEMA','size'), Tickets_correo=('ES_CORREO','sum')).sort_values(['Tickets_correo','Tickets_total'], ascending=False).head(10).reset_index()
+t10 = D.groupby('SOLICITANTE').ES_CORREO.sum().sort_values(ascending=False, kind='stable').head(10).rename('Tickets_sobre_correo').reset_index()
+tu = D.groupby('SOLICITANTE').agg(Tickets_total=('TEMA','size'), Tickets_sobre_correo=('ES_CORREO','sum')).sort_values(['Tickets_sobre_correo','Tickets_total'], ascending=False).head(10).reset_index()
 cam = pd.crosstab(D.TEMA_ANTERIOR, D.TEMA).stack().rename('Tickets').reset_index().query('Tickets>0 and TEMA_ANTERIOR=="Sin tema"').sort_values('Tickets', ascending=False)
 cam = cam.rename(columns={'TEMA':'TEMA_NUEVO'})
 der = D[D.TEMA == DERIV][['FECHA','SOLICITANTE','DETALLE','PALABRA_CLAVE','MES']].sort_values('FECHA')
@@ -76,7 +76,7 @@ kw_rows += [{'ORIGEN_REGLA':'Derivación (no TI)','CODIGO':'','TEMA':DERIV,'PALA
 kw_rows += [{'ORIGEN_REGLA':'Complementaria','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in SUPP for x in xs]
 kw = pd.DataFrame(kw_rows)
 C = D[D.ES_CORREO == 1]
-tc = C.groupby('TIPO_CORREO').size().sort_values(ascending=False).rename('Correos').reset_index(); tc['% de correos'] = (tc.Correos / len(C)).round(4)
+tc = C.groupby('TIPO_CORREO').size().sort_values(ascending=False).rename('Solicitudes').reset_index(); tc['% de solicitudes'] = (tc.Solicitudes / len(C)).round(4)
 tct = pd.crosstab(C.TEMA, C.TIPO_CORREO, margins=True, margins_name='Total').reset_index()
 tcm = pd.crosstab(C.TIPO_CORREO, C.MES, margins=True, margins_name='Total').reset_index()
 kw = pd.concat([kw, pd.DataFrame([{'ORIGEN_REGLA':'Tipo de correo','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in TIPOS for x in xs])])

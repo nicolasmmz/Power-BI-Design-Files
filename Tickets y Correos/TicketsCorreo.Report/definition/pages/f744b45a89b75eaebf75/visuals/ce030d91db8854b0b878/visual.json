@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Usuarios que escriben por correo"
+                  "Property": "Usuarios con solicitudes de correo"
                 }
               },
-              "queryRef": "Tickets.Usuarios que escriben por correo",
-              "nativeQueryRef": "Usuarios que escriben por correo",
-              "displayName": "Usuarios que escriben por correo"
+              "queryRef": "Tickets.Usuarios con solicitudes de correo",
+              "nativeQueryRef": "Usuarios con solicitudes de correo",
+              "displayName": "Usuarios con solicitudes de correo"
             }
           ]
         }

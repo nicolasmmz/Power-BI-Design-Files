@@ -42,12 +42,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets con correo"
+                  "Property": "Tickets sobre correo"
                 }
               },
-              "queryRef": "Tickets.Tickets con correo",
-              "nativeQueryRef": "Tickets con correo",
-              "displayName": "Correos"
+              "queryRef": "Tickets.Tickets sobre correo",
+              "nativeQueryRef": "Tickets sobre correo",
+              "displayName": "Solicitudes"
             }
           ]
         }
@@ -62,7 +62,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Tickets con correo"
+                "Property": "Tickets sobre correo"
               }
             },
             "direction": "Descending"
@@ -196,7 +196,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Usuarios con más correos (Top 10)'"
+                  "Value": "'Usuarios con más solicitudes de correo (Top 10)'"
                 }
               }
             },
@@ -345,7 +345,7 @@
                                 "Source": "t"
                               }
                             },
-                            "Property": "Tickets con correo"
+                            "Property": "Tickets sobre correo"
                           }
                         }
                       }

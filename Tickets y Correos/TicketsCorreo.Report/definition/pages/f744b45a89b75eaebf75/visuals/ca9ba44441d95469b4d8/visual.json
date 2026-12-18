@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Usuario con más correos"
+                  "Property": "Usuario con más solicitudes de correo"
                 }
               },
-              "queryRef": "Tickets.Usuario con más correos",
-              "nativeQueryRef": "Usuario con más correos",
-              "displayName": "Usuario con más correos"
+              "queryRef": "Tickets.Usuario con más solicitudes de correo",
+              "nativeQueryRef": "Usuario con más solicitudes de correo",
+              "displayName": "Usuario con más solicitudes de correo"
             }
           ]
         }

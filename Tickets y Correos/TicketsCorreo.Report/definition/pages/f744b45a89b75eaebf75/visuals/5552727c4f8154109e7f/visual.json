@@ -58,7 +58,7 @@
               },
               "queryRef": "Tickets.TIPO_CORREO",
               "nativeQueryRef": "TIPO_CORREO",
-              "displayName": "Tipo de correo"
+              "displayName": "Tipo de solicitud"
             },
             {
               "field": {
@@ -335,7 +335,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detalle de tickets con correo'"
+                  "Value": "'Detalle de solicitudes de correo'"
                 }
               }
             },

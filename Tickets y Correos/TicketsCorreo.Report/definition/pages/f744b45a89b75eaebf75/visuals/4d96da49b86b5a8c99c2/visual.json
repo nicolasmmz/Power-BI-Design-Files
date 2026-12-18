@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% con correo"
+                  "Property": "% sobre correo"
                 }
               },
-              "queryRef": "Tickets.% con correo",
-              "nativeQueryRef": "% con correo",
-              "displayName": "% con correo"
+              "queryRef": "Tickets.% sobre correo",
+              "nativeQueryRef": "% sobre correo",
+              "displayName": "% sobre correo electrónico"
             }
           ]
         }

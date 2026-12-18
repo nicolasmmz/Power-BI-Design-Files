@@ -53,12 +53,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Tickets con correo"
+                  "Property": "Tickets sobre correo"
                 }
               },
-              "queryRef": "Tickets.Tickets con correo",
-              "nativeQueryRef": "Tickets con correo",
-              "displayName": "Con correo"
+              "queryRef": "Tickets.Tickets sobre correo",
+              "nativeQueryRef": "Tickets sobre correo",
+              "displayName": "Sobre correo"
             },
             {
               "field": {
@@ -68,12 +68,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "% con correo"
+                  "Property": "% sobre correo"
                 }
               },
-              "queryRef": "Tickets.% con correo",
-              "nativeQueryRef": "% con correo",
-              "displayName": "% correo"
+              "queryRef": "Tickets.% sobre correo",
+              "nativeQueryRef": "% sobre correo",
+              "displayName": "% sobre correo"
             }
           ]
         }
@@ -289,7 +289,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Tickets con correo"
+            "metadata": "Tickets.Tickets sobre correo"
           }
         },
         {
@@ -303,7 +303,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.% con correo"
+            "metadata": "Tickets.% sobre correo"
           }
         }
       ],
@@ -360,7 +360,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Tickets con correo"
+            "metadata": "Tickets.Tickets sobre correo"
           }
         },
         {
@@ -374,7 +374,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.% con correo"
+            "metadata": "Tickets.% sobre correo"
           }
         }
       ]

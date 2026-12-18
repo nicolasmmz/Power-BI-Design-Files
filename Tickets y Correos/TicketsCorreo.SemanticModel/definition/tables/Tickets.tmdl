@@ -6,36 +6,36 @@ table Tickets
 		displayFolder: Métricas
 		lineageTag: 73494fe8-5b50-5d85-ad42-558d80048c32
 
-	measure 'Tickets con correo' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0
+	measure 'Tickets sobre correo' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[ES_CORREO] = 1 ) + 0
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: c24e38c3-55bc-507a-a56a-629c8d588e13
+		lineageTag: 8caff16b-38a2-52eb-a3f7-1738dc2b4b15
 
-	measure 'Tickets sin correo' = [Total de tickets] - [Tickets con correo]
+	measure 'Tickets otros temas' = [Total de tickets] - [Tickets sobre correo]
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: 7232ac0c-14a9-5d1e-94b4-155539569884
+		lineageTag: 56ae5d86-d4f8-5c27-936e-d0b9b18f7003
 
-	measure '% con correo' = DIVIDE ( [Tickets con correo], [Total de tickets] )
+	measure '% sobre correo' = DIVIDE ( [Tickets sobre correo], [Total de tickets] )
 		formatString: 0.0%
 		displayFolder: Métricas
-		lineageTag: 3dac49b2-18db-5189-8e16-8c4d72cd65ae
+		lineageTag: 552732f9-bf58-5760-a4d5-4f45cc03150f
 
-	measure 'Usuario con más correos' = 
-			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Tickets con correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
+	measure 'Usuario con más solicitudes de correo' = 
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Tickets sobre correo] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
 			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[SOLICITANTE] ) & " (" & MAXX ( _t, [@c] ) & ")" )
 		displayFolder: Textos
-		lineageTag: 1c700a41-d434-508b-860d-697cb3d7ba9c
+		lineageTag: 4a61661d-94fb-51f8-8220-60b253a9b4af
 
 	measure 'Derivaciones a otras áreas' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Derivaciones a otras áreas" ) + 0
 		formatString: #,0
 		displayFolder: Métricas
 		lineageTag: 7e7c1e89-0722-5f23-bfaf-408b2c993114
 
-	measure 'Usuarios que escriben por correo' = CALCULATE ( DISTINCTCOUNT ( Tickets[SOLICITANTE] ), Tickets[ES_CORREO] = 1 ) + 0
+	measure 'Usuarios con solicitudes de correo' = CALCULATE ( DISTINCTCOUNT ( Tickets[SOLICITANTE] ), Tickets[ES_CORREO] = 1 ) + 0
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: 659d1f19-877e-5e10-844b-ad0a7b752d6b
+		lineageTag: f5a34964-e4da-5274-823a-8708387b3190
 
 	measure 'Sin tema asignado' = CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = "Sin tema" ) + 0
 		formatString: #,0
@@ -44,7 +44,7 @@ table Tickets
 
 	measure Subtitulo = 
 			"Período: " & FORMAT ( MIN ( Tickets[FECHA] ), "mmm", "es-ES" ) & " – " & FORMAT ( MAX ( Tickets[FECHA] ), "d mmm yyyy", "es-ES" )
-				& "  ·  Fuente: metricas_tickets_correo.xlsx  ·  ""Correo"" = DETALLE contiene ""correo"""
+				& "  ·  Fuente: metricas_tickets_correo.xlsx  ·  Sobre correo = el DETALLE menciona ""correo"""
 		displayFolder: Textos
 		lineageTag: 9aaa8d73-0b82-52c1-bd46-6a74fa6cb87f
 
