@@ -1,4 +1,4 @@
-expression RutaExcel = "C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\BASES\metricas_tickets_correo.xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+expression RutaExcel = "C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\BASES\metricas_tickets_correo (3).xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 	lineageTag: 274fc8be-57c8-5696-a34f-9d9b596a8060
 
 	annotation PBI_ResultType = Text
