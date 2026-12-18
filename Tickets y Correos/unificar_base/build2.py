@@ -20,6 +20,15 @@ for i in idx:
         D.at[i, 'TEMA'] = t; D.at[i, 'METODO_TEMA'] = m; D.at[i, 'PALABRA_CLAVE'] = k
     else:
         D.at[i, 'METODO_TEMA'] = 'Sin información suficiente'
+# Override pedido el usuario (18-dic): números de pedido/SOLPED -> código 0003; resto Sin tema -> Derivaciones
+LISTA_0003 = ["202605-9005528-32011021-100018856","9300338288","200219296","200219376","167266 Santiago - Santiago","200218481",
+ "200220584","168225 Maqsa Riesco","CCBLC / pedido 200220682","200221347","200221748","200221921","200220516","eliminar pedido 9300345711"]
+L3 = {x.strip().lower() for x in LISTA_0003}
+m3 = (D.TEMA_ANTERIOR == 'Sin tema') & D.DETALLE.fillna('').astype(str).str.strip().str.lower().isin(L3)
+D.loc[m3, 'TEMA'] = 'Logística y Despacho SOLPED'; D.loc[m3, 'METODO_TEMA'] = 'Asignación manual usuario (0003)'; D.loc[m3, 'PALABRA_CLAVE'] = None
+mr = D.TEMA == 'Sin tema'
+D.loc[mr, 'TEMA'] = DERIV; D.loc[mr, 'METODO_TEMA'] = 'Derivación (sin información, decisión usuario)'
+print('override 0003:', int(m3.sum()), ' sin tema -> derivación:', int(mr.sum()))
 D['FECHA'] = pd.to_datetime(D.FECHA).dt.date
 cols = ['SOLICITANTE','ORIGEN','CATEGORIA','TEMA','RESOLUTOR','DETALLE','FECHA','DIAS','ESTADO','ARCHIVO_ORIGEN','MES','ES_CORREO',
         'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE']
@@ -55,7 +64,7 @@ desc = {"Accesos, VPN y Contraseñas": "Claves, contraseñas, VPN/GlobalProtect,
  "Asistencia Remota": "Soporte remoto, TeamViewer, teletrabajo",
  "Formateo y Masterización": "Formateo y masterización de equipos",
  DERIV: "Solicitudes de otras áreas (contratos, facturas, rendiciones, RR.HH., compras, cotizaciones)",
- "Sin tema": "Detalle sin información suficiente para clasificar (números, 'Re:', nombres)"}
+ "Sin tema": "Detalle sin información suficiente"}
 for t in mo.TEMA:
     cat_rows.append({'TEMA': t, 'CODIGOS_ORIGEN': ', '.join(codes_by_tema.get(t, [])), 'DESCRIPCION': desc.get(t, ''),
                      'Tickets': int((D.TEMA == t).sum())})
