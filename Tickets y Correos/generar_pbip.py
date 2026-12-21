@@ -81,7 +81,7 @@ def meas(name, expr, fmt, folder="Métricas"):
     return (f"\tmeasure {qn} = {expr}\n\t\tformatString: {fmt}\n\t\tdisplayFolder: {folder}\n"
             f"\t\tlineageTag: {gid('measure/' + name)}\n\n")
 
-M_TOTAL = "Correos recibidos"
+M_TOTAL = "Tickets recibidos"
 M_PMES = "% del mes"
 M_PTOT = "% del total"
 M_PROM = "Promedio mensual"
@@ -89,7 +89,7 @@ M_TOPT = "Tema principal"
 M_TOPU = "Usuario que más escribe"
 M_DERIV = "Derivaciones a otras áreas"
 M_USERS = "Usuarios que escriben"
-M_CXU = "Correos por usuario"
+M_CXU = "Tickets por usuario"
 M_DIAS = "Días promedio de atención"
 M_SINTEMA = "Sin tema asignado"
 M_SUB = "Subtitulo"
@@ -100,11 +100,11 @@ tickets += meas(M_PMES, f"DIVIDE ( [{M_TOTAL}], CALCULATE ( [{M_TOTAL}], REMOVEF
 tickets += meas(M_PTOT, f"DIVIDE ( [{M_TOTAL}], CALCULATE ( [{M_TOTAL}], ALLSELECTED ( Tickets[TEMA] ), ALLSELECTED ( Tickets[SOLICITANTE] ) ) )", "0.0%")
 tickets += meas(M_PROM, f"AVERAGEX ( VALUES ( Calendario[AnioMes] ), [{M_TOTAL}] )", "#,0")
 tickets += meas(M_TOPT,
-    "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[TEMA] ), \"@c\", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[TEMA], ASC )"
+    "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[TEMA] ), \"@c\", [Tickets recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[TEMA], ASC )"
     "\n\t\t\tRETURN IF ( ISEMPTY ( _t ), \"—\", MAXX ( _t, Tickets[TEMA] ) & \" (\" & FORMAT ( MAXX ( _t, [@c] ), \"#,0\" ) & \")\" )",
     "", folder="Textos").replace("\t\tformatString: \n", "")
 tickets += meas(M_TOPU,
-    "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), \"@c\", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )"
+    "\n\t\t\tVAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), \"@c\", [Tickets recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )"
     "\n\t\t\tRETURN IF ( ISEMPTY ( _t ), \"—\", MAXX ( _t, Tickets[SOLICITANTE] ) & \" (\" & FORMAT ( MAXX ( _t, [@c] ), \"#,0\" ) & \")\" )",
     "", folder="Textos").replace("\t\tformatString: \n", "")
 tickets += meas(M_DERIV, "CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = \"Derivaciones a otras áreas\" ) + 0", "#,0")
@@ -114,7 +114,7 @@ tickets += meas(M_DIAS, "AVERAGE ( Tickets[DIAS] )", "#,0.0")
 tickets += meas(M_SINTEMA, "CALCULATE ( COUNTROWS ( Tickets ), Tickets[TEMA] = \"Sin tema\" ) + 0", "#,0")
 tickets += meas(M_SUB,
     "\n\t\t\t\"Período: \" & FORMAT ( MIN ( Tickets[FECHA] ), \"mmm\", \"es-ES\" ) & \" – \" & FORMAT ( MAX ( Tickets[FECHA] ), \"d mmm yyyy\", \"es-ES\" )"
-    "\n\t\t\t\t& \"  ·  Cada ticket = un correo recibido en la casilla de la mesa de ayuda  ·  Motivo = TEMA\"",
+    "\n\t\t\t\t& \"  ·  Motivo = TEMA\"",
     "", folder="Textos").replace("\t\tformatString: \n", "")
 for name, dt, fmt, summ in [
         ("SOLICITANTE", "string", None, "none"), ("ORIGEN", "int64", "0", "none"),
@@ -379,7 +379,7 @@ def slicer(vid, x, col, ent, label, group):
 def column_chart(vid, x, y, wd, ht, ttl, vtype="clusteredColumnChart", series=None, meas=None, legend=False, fill=RED, labels=True):
     meas = meas or M_TOTAL
     qs = {"Category": {"projections": [proj_c("Mes", "Calendario")]},
-          "Y": {"projections": [proj_m(meas, "Correos" if meas == M_TOTAL else None)]}}
+          "Y": {"projections": [proj_m(meas, "Tickets" if meas == M_TOTAL else None)]}}
     if series:
         qs["Series"] = {"projections": [proj_c(series, "Tickets")]}
     obj = {"labels": props(show=L(labels), color=color("#000000"), fontSize=L(10), labelDisplayUnits=L(1)),
@@ -416,12 +416,12 @@ USERP = lambda: proj_c("SOLICITANTE", "Tickets") | {"displayName": "Usuario"}
 
 # ================= Página 1: Resumen =================
 PAGE = PIDS[0]
-header("Métricas de Tickets y Correos")
-kpi_row([(M_TOTAL, "Correos recibidos"), (M_PROM, "Promedio mensual"), (M_TOPT, "Tema principal"), (M_DERIV, "Derivaciones a otras áreas")])
-column_chart("mes", 30, 255, 900, 420, "Correos recibidos por mes")
-bar("tema", 950, 255, 940, 420, "TEMA", M_TOTAL, "Correos", "Correos por tema (motivo)", RED, margin=45)
-matrix("pct_mes", 30, 690, 1860, 380, "Correos y % de cada tema por mes", [TEMAP()], [MESC()],
-       [proj_m(M_TOTAL, "Correos"), proj_m(M_PMES, "% del mes")])
+header("Métricas de Tickets")
+kpi_row([(M_TOTAL, "Tickets recibidos"), (M_PROM, "Promedio mensual"), (M_TOPT, "Tema principal"), (M_DERIV, "Derivaciones a otras áreas")])
+column_chart("mes", 30, 255, 900, 420, "Tickets recibidos por mes")
+bar("tema", 950, 255, 940, 420, "TEMA", M_TOTAL, "Tickets", "Tickets por tema (motivo)", RED, margin=45)
+matrix("pct_mes", 30, 690, 1860, 380, "Tickets y % de cada tema por mes", [TEMAP()], [MESC()],
+       [proj_m(M_TOTAL, "Tickets"), proj_m(M_PMES, "% del mes")])
 
 # ================= Página 2: Temas en detalle =================
 PAGE = PIDS[1]
@@ -432,7 +432,7 @@ column_chart("pct100", 30, 110, 1120, 480, "Participación de cada tema por mes 
 column_chart("tendencia", 1170, 110, 720, 480, "Tendencia mensual por tema", vtype="lineChart", series="TEMA", legend=False, labels=False)
 visual("treemap", 30, 610, 600, 460, nz(), {
     "visualType": "treemap",
-    "query": {"queryState": {"Group": {"projections": [proj_c("TEMA", "Tickets")]}, "Values": {"projections": [proj_m(M_TOTAL, "Correos")]}},
+    "query": {"queryState": {"Group": {"projections": [proj_c("TEMA", "Tickets")]}, "Values": {"projections": [proj_m(M_TOTAL, "Tickets")]}},
               "sortDefinition": {"sort": [{"field": measure(M_TOTAL), "direction": "Descending"}], "isDefaultSort": True}},
     "objects": {"labels": props(show=L(True), fontSize=L(10)), "categoryLabels": props(show=L(True), fontSize=L(10)), "legend": props(show=L(False))},
     "visualContainerObjects": title("Peso de cada tema"), "drillFilterOtherVisuals": True})
@@ -441,7 +441,7 @@ visual("ranking", 650, 610, 640, 460, nz(), {
     "visualType": "tableEx",
     "query": {"queryState": {"Values": {"projections": [
         proj_c("TEMA", "Tickets", active=False) | {"displayName": "Tema"},
-        proj_m(M_TOTAL, "Correos"), proj_m(M_PTOT, "% del total"), proj_m(M_PROM, "Prom. mensual"), proj_m(M_USERS, "Usuarios")]}},
+        proj_m(M_TOTAL, "Tickets"), proj_m(M_PTOT, "% del total"), proj_m(M_PROM, "Prom. mensual"), proj_m(M_USERS, "Usuarios")]}},
         "sortDefinition": {"sort": [{"field": measure(M_TOTAL), "direction": "Descending"}], "isDefaultSort": True}},
     "objects": dict(TABLE_FMT(qr, [230, 90, 90, 110, 90]),
                     columnFormatting=[{"properties": {"alignment": L("Center")}, "selector": sel(q)} for q in qr[1:]]),
@@ -452,12 +452,12 @@ bar("usuarios_tema", 1310, 610, 580, 460, "TEMA", M_USERS, "Usuarios", "Usuarios
 PAGE = PIDS[2]
 header("Usuarios por tema")
 slicer("slicer_tema", 1140, "TEMA", "Tickets", "Tema", "Tema")
-kpi_row([(M_USERS, "Usuarios que escriben"), (M_CXU, "Correos por usuario"), (M_TOPU, "Usuario que más escribe"), (M_TOPT, "Tema principal")])
+kpi_row([(M_USERS, "Usuarios que escriben"), (M_CXU, "Tickets por usuario"), (M_TOPU, "Usuario que más escribe"), (M_TOPT, "Tema principal")])
 visual("top_users", 30, 255, 900, 440, nz(), {
     "visualType": "barChart",
     "query": {"queryState": {"Category": {"projections": [proj_c("SOLICITANTE", "Tickets")]},
                              "Series": {"projections": [proj_c("TEMA", "Tickets")]},
-                             "Y": {"projections": [proj_m(M_TOTAL, "Correos")]}},
+                             "Y": {"projections": [proj_m(M_TOTAL, "Tickets")]}},
               "sortDefinition": {"sort": [{"field": measure(M_TOTAL), "direction": "Descending"}], "isDefaultSort": True}},
     "objects": {"legend": props(show=L(True), position=L("Right"), showTitle=L(False), fontSize=L(9)),
                 "totals": props(show=L(True), fontSize=L(10)),
@@ -466,7 +466,7 @@ visual("top_users", 30, 255, 900, 440, nz(), {
     "visualContainerObjects": title("Top 15 usuarios y temas por los que escriben"), "drillFilterOtherVisuals": True},
     filters=[topn(hid("f/p3users"), "SOLICITANTE", "Tickets", M_TOTAL, 15)])
 matrix("user_tema", 950, 255, 940, 815, "Usuario → tema: cuántas veces escribió (por mes)", [USERP(), TEMAP()], [MESC()],
-       [proj_m(M_TOTAL, "Correos")])
+       [proj_m(M_TOTAL, "Tickets")])
 qd = ["Tickets.FECHA", "Tickets.SOLICITANTE", "Tickets.TEMA", "Tickets.DETALLE"]
 visual("detalle", 30, 715, 900, 355, nz(), {
     "visualType": "tableEx",
@@ -477,6 +477,6 @@ visual("detalle", 30, 715, 900, 355, nz(), {
         proj_c("DETALLE", "Tickets", active=False) | {"displayName": "Detalle"}]}},
         "sortDefinition": {"sort": [{"field": column("FECHA", "Tickets"), "direction": "Descending"}], "isDefaultSort": True}},
     "objects": TABLE_FMT(qd, [95, 130, 230, 400]),
-    "visualContainerObjects": title("Detalle de correos"), "drillFilterOtherVisuals": True})
+    "visualContainerObjects": title("Detalle de tickets"), "drillFilterOtherVisuals": True})
 
 print("ok", OUT)

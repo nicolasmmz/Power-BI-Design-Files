@@ -38,12 +38,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Correos recibidos"
+                  "Property": "Tickets recibidos"
                 }
               },
-              "queryRef": "Tickets.Correos recibidos",
-              "nativeQueryRef": "Correos recibidos",
-              "displayName": "Correos"
+              "queryRef": "Tickets.Tickets recibidos",
+              "nativeQueryRef": "Tickets recibidos",
+              "displayName": "Tickets"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
                     "Entity": "Tickets"
                   }
                 },
-                "Property": "Correos recibidos"
+                "Property": "Tickets recibidos"
               }
             },
             "direction": "Descending"
@@ -290,7 +290,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Correos recibidos"
+            "metadata": "Tickets.Tickets recibidos"
           }
         },
         {
@@ -361,7 +361,7 @@
             }
           },
           "selector": {
-            "metadata": "Tickets.Correos recibidos"
+            "metadata": "Tickets.Tickets recibidos"
           }
         },
         {

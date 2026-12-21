@@ -1,4 +1,4 @@
-# Métricas de Tickets y Correos (PBIP)
+# Métricas de Tickets (PBIP)
 
 Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 
@@ -8,7 +8,7 @@ Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 3. Si la carpeta cambia: Transformar datos > Administrar parámetros > `CarpetaBases`.
 
 ## Páginas
-1. **Resumen**: correos recibidos, promedio mensual, tema principal, derivaciones; correos por mes; correos por tema; matriz tema × mes con cantidad y % del mes.
+1. **Resumen**: tickets recibidos, promedio mensual, tema principal, derivaciones; correos por mes; correos por tema; matriz tema × mes con cantidad y % del mes.
 2. **Temas en detalle**: participación 100% por mes, tendencia por tema, peso de cada tema (treemap), ranking de temas, usuarios distintos por tema.
 3. **Usuarios por tema**: usuarios que escriben, correos por usuario, usuario que más escribe; Top 15 usuarios apilado por tema; matriz usuario → tema por mes; detalle.
 Segmentadores Mes (todas las páginas) y Tema (páginas 2 y 3) sincronizados.
@@ -22,12 +22,12 @@ Segmentadores Mes (todas las páginas) y Tema (páginas 2 y 3) sincronizados.
 Cada ticket = un correo recibido en la casilla de la mesa de ayuda. Motivo = TEMA.
 
 ## Medidas principales
-- Correos recibidos = `COUNTROWS ( Tickets )`
-- % del mes = `DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )`
-- % del total, Promedio mensual, Tema principal, Usuario que más escribe, Usuarios que escriben, Correos por usuario, Días promedio de atención, Derivaciones a otras áreas.
+- Tickets recibidos = `COUNTROWS ( Tickets )`
+- % del mes = `DIVIDE ( [Tickets recibidos], CALCULATE ( [Tickets recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )`
+- % del total, Promedio mensual, Tema principal, Usuario que más escribe, Usuarios que escriben, Tickets por usuario, Días promedio de atención, Derivaciones a otras áreas.
 
 ## Valores de control
-Correos 7.705 · Promedio mensual 1.101 · Tema principal Accesos, VPN y Contraseñas (2.936) · Derivaciones 337.
+Tickets 7.705 · Promedio mensual 1.101 · Tema principal Accesos, VPN y Contraseñas (2.936) · Derivaciones 337.
 
 ## Columnas extra en Datos
 - `TEMA_ANTERIOR`: tema antes de la recategorización.

@@ -23,12 +23,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Correos por usuario"
+                  "Property": "Tickets por usuario"
                 }
               },
-              "queryRef": "Tickets.Correos por usuario",
-              "nativeQueryRef": "Correos por usuario",
-              "displayName": "Correos por usuario"
+              "queryRef": "Tickets.Tickets por usuario",
+              "nativeQueryRef": "Tickets por usuario",
+              "displayName": "Tickets por usuario"
             }
           ]
         }

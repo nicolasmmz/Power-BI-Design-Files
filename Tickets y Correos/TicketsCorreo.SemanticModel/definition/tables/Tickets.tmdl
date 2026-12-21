@@ -1,34 +1,34 @@
 table Tickets
 	lineageTag: d86b0b3a-c14d-59a5-86ba-51e71c45efa8
 
-	measure 'Correos recibidos' = COUNTROWS ( Tickets )
+	measure 'Tickets recibidos' = COUNTROWS ( Tickets )
 		formatString: #,0
 		displayFolder: Métricas
-		lineageTag: 1266b539-49fa-5eb3-8251-ab80c00af608
+		lineageTag: f5961ba0-bfff-5b60-9977-aaf4118abaf7
 
-	measure '% del mes' = DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )
+	measure '% del mes' = DIVIDE ( [Tickets recibidos], CALCULATE ( [Tickets recibidos], REMOVEFILTERS ( Tickets[TEMA] ) ) )
 		formatString: 0.0%
 		displayFolder: Métricas
 		lineageTag: 451c43fe-7f96-5754-81ab-7420e732713f
 
-	measure '% del total' = DIVIDE ( [Correos recibidos], CALCULATE ( [Correos recibidos], ALLSELECTED ( Tickets[TEMA] ), ALLSELECTED ( Tickets[SOLICITANTE] ) ) )
+	measure '% del total' = DIVIDE ( [Tickets recibidos], CALCULATE ( [Tickets recibidos], ALLSELECTED ( Tickets[TEMA] ), ALLSELECTED ( Tickets[SOLICITANTE] ) ) )
 		formatString: 0.0%
 		displayFolder: Métricas
 		lineageTag: 93bc7a57-01d6-5fab-a05f-ab2ee8c1c9af
 
-	measure 'Promedio mensual' = AVERAGEX ( VALUES ( Calendario[AnioMes] ), [Correos recibidos] )
+	measure 'Promedio mensual' = AVERAGEX ( VALUES ( Calendario[AnioMes] ), [Tickets recibidos] )
 		formatString: #,0
 		displayFolder: Métricas
 		lineageTag: 6a834cea-8304-5c48-9a24-9142a395263c
 
 	measure 'Tema principal' = 
-			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[TEMA] ), "@c", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[TEMA], ASC )
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[TEMA] ), "@c", [Tickets recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[TEMA], ASC )
 			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[TEMA] ) & " (" & FORMAT ( MAXX ( _t, [@c] ), "#,0" ) & ")" )
 		displayFolder: Textos
 		lineageTag: 423da114-4e0b-5d75-bc1c-e5257fdca2c0
 
 	measure 'Usuario que más escribe' = 
-			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Correos recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
+			VAR _t = TOPN ( 1, FILTER ( ADDCOLUMNS ( VALUES ( Tickets[SOLICITANTE] ), "@c", [Tickets recibidos] ), [@c] > 0 ), [@c], DESC, Tickets[SOLICITANTE], ASC )
 			RETURN IF ( ISEMPTY ( _t ), "—", MAXX ( _t, Tickets[SOLICITANTE] ) & " (" & FORMAT ( MAXX ( _t, [@c] ), "#,0" ) & ")" )
 		displayFolder: Textos
 		lineageTag: de33febd-4624-5605-ba5b-5916e63a4ed5
@@ -43,10 +43,10 @@ table Tickets
 		displayFolder: Métricas
 		lineageTag: 4ffba15b-0a8f-58da-ae2a-c6048e70adbd
 
-	measure 'Correos por usuario' = DIVIDE ( [Correos recibidos], [Usuarios que escriben] )
+	measure 'Tickets por usuario' = DIVIDE ( [Tickets recibidos], [Usuarios que escriben] )
 		formatString: #,0.0
 		displayFolder: Métricas
-		lineageTag: 5bd6aa21-c2ee-5421-9b0e-53183dfefa57
+		lineageTag: 6d57b9fa-7415-5173-b5a1-39d9908bfb8c
 
 	measure 'Días promedio de atención' = AVERAGE ( Tickets[DIAS] )
 		formatString: #,0.0
@@ -60,7 +60,7 @@ table Tickets
 
 	measure Subtitulo = 
 			"Período: " & FORMAT ( MIN ( Tickets[FECHA] ), "mmm", "es-ES" ) & " – " & FORMAT ( MAX ( Tickets[FECHA] ), "d mmm yyyy", "es-ES" )
-				& "  ·  Cada ticket = un correo recibido en la casilla de la mesa de ayuda  ·  Motivo = TEMA"
+				& "  ·  Motivo = TEMA"
 		displayFolder: Textos
 		lineageTag: 9aaa8d73-0b82-52c1-bd46-6a74fa6cb87f
 

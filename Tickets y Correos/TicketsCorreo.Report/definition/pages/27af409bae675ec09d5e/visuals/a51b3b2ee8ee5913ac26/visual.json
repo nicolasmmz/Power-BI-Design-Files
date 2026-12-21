@@ -335,7 +335,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Detalle de correos'"
+                  "Value": "'Detalle de tickets'"
                 }
               }
             },

@@ -42,12 +42,12 @@
                       "Entity": "Tickets"
                     }
                   },
-                  "Property": "Correos recibidos"
+                  "Property": "Tickets recibidos"
                 }
               },
-              "queryRef": "Tickets.Correos recibidos",
-              "nativeQueryRef": "Correos recibidos",
-              "displayName": "Correos"
+              "queryRef": "Tickets.Tickets recibidos",
+              "nativeQueryRef": "Tickets recibidos",
+              "displayName": "Tickets"
             }
           ]
         }
@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Correos recibidos por mes'"
+                  "Value": "'Tickets recibidos por mes'"
                 }
               }
             },
