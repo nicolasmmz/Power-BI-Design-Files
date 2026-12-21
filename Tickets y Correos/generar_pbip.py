@@ -53,14 +53,14 @@ w(f"{SM}/definition/model.tmdl", f"""model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["RutaExcel","Tickets"]
+annotation PBI_QueryOrder = ["CarpetaBases","Tickets"]
 
 ref table Tickets
 ref table Calendario
 """)
 
-w(f"{SM}/definition/expressions.tmdl", f"""expression RutaExcel = "C:\\Users\\nmunozm\\Documents\\Tickets SAP mesa de ayuda\\power bi\\BASES\\metricas_tickets_correo (3).xlsx" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-\tlineageTag: {gid('expr/RutaExcel')}
+w(f"{SM}/definition/expressions.tmdl", f"""expression CarpetaBases = "C:\\Users\\nmunozm\\Documents\\Tickets SAP mesa de ayuda\\power bi\\BASES" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+\tlineageTag: {gid('expr/CarpetaBases')}
 
 \tannotation PBI_ResultType = Text
 
@@ -129,7 +129,10 @@ tickets += """\tpartition Tickets = m
 \t\tmode: import
 \t\tsource =
 \t\t\t\tlet
-\t\t\t\t    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+\t\t\t\t    Archivos = Folder.Files(CarpetaBases),
+\t\t\t\t    Candidatos = Table.SelectRows(Archivos, each Text.StartsWith(Text.Lower([Name]), "metricas_tickets_correo") and Text.Lower([Extension]) = ".xlsx"),
+\t\t\t\t    MasReciente = Table.First(Table.Sort(Candidatos, {{"Date modified", Order.Descending}})),
+\t\t\t\t    Origen = Excel.Workbook(MasReciente[Content], null, true),
 \t\t\t\t    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 \t\t\t\t    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
 \t\t\t\t    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO"}, MissingField.UseNull),
@@ -451,7 +454,7 @@ header("Usuarios por tema")
 slicer("slicer_tema", 1140, "TEMA", "Tickets", "Tema", "Tema")
 kpi_row([(M_USERS, "Usuarios que escriben"), (M_CXU, "Correos por usuario"), (M_TOPU, "Usuario que más escribe"), (M_TOPT, "Tema principal")])
 visual("top_users", 30, 255, 900, 440, nz(), {
-    "visualType": "stackedBarChart",
+    "visualType": "barChart",
     "query": {"queryState": {"Category": {"projections": [proj_c("SOLICITANTE", "Tickets")]},
                              "Series": {"projections": [proj_c("TEMA", "Tickets")]},
                              "Y": {"projections": [proj_m(M_TOTAL, "Correos")]}},

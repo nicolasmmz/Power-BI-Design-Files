@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["RutaExcel","Tickets"]
+annotation PBI_QueryOrder = ["CarpetaBases","Tickets"]
 
 ref table Tickets
 ref table Calendario

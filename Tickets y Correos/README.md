@@ -3,11 +3,9 @@
 Proyecto Power BI (.pbip, TMDL + PBIR) que replica el diseño de referencia.
 
 ## Abrir
-1. Dejar `metricas_tickets_correo.xlsx` en `C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\BASES\` (ruta ya configurada en el parámetro `RutaExcel`).
-2. Abrir `TicketsCorreo.pbip` en Power BI Desktop (vista previa PBIR/TMDL habilitada si la versión lo pide).
-3. Si el xlsx está en otra ruta: Transformar datos > Administrar parámetros > `RutaExcel`.
-4. Cerrar y aplicar / Actualizar.
-5. Opcional: Archivo > Guardar como `.pbix`.
+1. Dejar el Excel en `C:\Users\nmunozm\Documents\Tickets SAP mesa de ayuda\power bi\BASES\`. El nombre solo debe empezar con `metricas_tickets_correo` (sirve `(3)`, `(3) (1)`, etc.); si hay varios, se usa el modificado más recientemente.
+2. Abrir `TicketsCorreo.pbip` en Power BI Desktop y Actualizar.
+3. Si la carpeta cambia: Transformar datos > Administrar parámetros > `CarpetaBases`.
 
 ## Páginas
 1. **Resumen**: correos recibidos, promedio mensual, tema principal, derivaciones; correos por mes; correos por tema; matriz tema × mes con cantidad y % del mes.

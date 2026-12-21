@@ -185,7 +185,10 @@ table Tickets
 		mode: import
 		source =
 				let
-				    Origen = Excel.Workbook(File.Contents(RutaExcel), null, true),
+				    Archivos = Folder.Files(CarpetaBases),
+				    Candidatos = Table.SelectRows(Archivos, each Text.StartsWith(Text.Lower([Name]), "metricas_tickets_correo") and Text.Lower([Extension]) = ".xlsx"),
+				    MasReciente = Table.First(Table.Sort(Candidatos, {{"Date modified", Order.Descending}})),
+				    Origen = Excel.Workbook(MasReciente[Content], null, true),
 				    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 				    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
 				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO"}, MissingField.UseNull),
