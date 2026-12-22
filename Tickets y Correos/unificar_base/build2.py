@@ -31,9 +31,22 @@ mr = D.TEMA == 'Sin tema'
 D.loc[mr, 'TEMA'] = DERIV; D.loc[mr, 'METODO_TEMA'] = 'Derivación (sin información, decisión usuario)'
 print('override 0003:', int(m3.sum()), ' sin tema -> derivación:', int(mr.sum()))
 D['TIPO_CORREO'] = [tipo_correo(t) if e == 1 else None for t, e in zip(D.DETALLE, D.ES_CORREO)]
+FERIADOS = {"2026-06-21": "Día Nacional de los Pueblos Indígenas", "2026-06-29": "San Pedro y San Pablo",
+ "2026-07-16": "Virgen del Carmen", "2026-08-15": "Asunción de la Virgen", "2026-09-18": "Independencia Nacional",
+ "2026-09-19": "Glorias del Ejército", "2026-10-12": "Encuentro de Dos Mundos", "2026-10-31": "Iglesias Evangélicas y Protestantes",
+ "2026-11-01": "Todos los Santos", "2026-12-08": "Inmaculada Concepción", "2026-12-25": "Navidad"}
+DIAS_ES = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo']
+_f = pd.to_datetime(D.FECHA)
+D['DIA_SEMANA'] = _f.dt.dayofweek.map(lambda i: DIAS_ES[i])
+_k = _f.dt.strftime('%Y-%m-%d')
+D['FERIADO'] = _k.map(FERIADOS)
+D['TIPO_DIA'] = 'Hábil'
+D.loc[_f.dt.dayofweek >= 5, 'TIPO_DIA'] = 'Fin de semana'
+D.loc[D.FERIADO.notna(), 'TIPO_DIA'] = 'Feriado'
+D['ES_HABIL'] = (D.TIPO_DIA == 'Hábil').astype(int)
 D['FECHA'] = pd.to_datetime(D.FECHA).dt.date
 cols = ['SOLICITANTE','ORIGEN','CATEGORIA','TEMA','RESOLUTOR','DETALLE','FECHA','DIAS','ESTADO','ARCHIVO_ORIGEN','MES','ES_CORREO',
-        'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE','TIPO_CORREO']
+        'TEMA_CODIGO_ORIGEN','TEMA_ANTERIOR','METODO_TEMA','PALABRA_CLAVE','TIPO_CORREO','DIA_SEMANA','TIPO_DIA','FERIADO','ES_HABIL']
 D = D[cols].reset_index(drop=True)
 n = len(D)
 g = D.groupby('MES').agg(Correos=('TEMA','size'), Derivaciones=('TEMA', lambda s: (s == DERIV).sum()), Usuarios=('SOLICITANTE','nunique')).reset_index()
@@ -78,7 +91,14 @@ kw_rows += [{'ORIGEN_REGLA':'Derivación (no TI)','CODIGO':'','TEMA':DERIV,'PALA
 kw_rows += [{'ORIGEN_REGLA':'Complementaria','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in SUPP for x in xs]
 kw = pd.DataFrame(kw_rows)
 kw = pd.concat([kw, pd.DataFrame([{'ORIGEN_REGLA':'Tipo de correo','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in TIPOS for x in xs])])
-sheets = [('Datos', D), ('Catalogo_Temas', cat), ('Correos_por_mes', g), ('Correos_por_tema', mo), ('Tema_x_mes', mx), ('Tema_x_mes_%', mxp),
+NH = D[D.ES_HABIL == 0][['FECHA','DIA_SEMANA','TIPO_DIA','FERIADO','SOLICITANTE','TEMA','DETALLE','MES']].sort_values('FECHA')
+rd = pd.crosstab(D.MES, D.TIPO_DIA); rd = rd.reindex(columns=['Hábil','Fin de semana','Feriado'], fill_value=0)
+rd['Total'] = rd.sum(axis=1); rd['% no hábil'] = ((rd['Fin de semana'] + rd['Feriado']) / rd.Total).round(4)
+rd.loc['Total'] = [rd['Hábil'].sum(), rd['Fin de semana'].sum(), rd['Feriado'].sum(), rd.Total.sum(), round((rd['Fin de semana'].sum()+rd['Feriado'].sum())/rd.Total.sum(),4)]
+rd = rd.reset_index()
+fer = pd.DataFrame([{'FECHA': pd.Timestamp(k).date(), 'DIA_SEMANA': DIAS_ES[pd.Timestamp(k).dayofweek], 'FERIADO': v,
+                     'Tickets': int((D.FERIADO == v).sum())} for k, v in FERIADOS.items()])
+sheets = [('Datos', D), ('Dias_no_habiles', NH), ('Resumen_tipo_dia', rd), ('Feriados_2026', fer), ('Catalogo_Temas', cat), ('Correos_por_mes', g), ('Correos_por_tema', mo), ('Tema_x_mes', mx), ('Tema_x_mes_%', mxp),
           ('Top50_usuarios', tu), ('Usuario_x_tema', ut), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
           ('Sin_tema_restante', sint), ('Reglas_Palabras_Clave', kw)]
 wb = Workbook(); wb.remove(wb.active)

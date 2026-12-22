@@ -123,7 +123,7 @@ for name, dt, fmt, summ in [
         ("FECHA", "dateTime", "Short Date", "none"), ("DIAS", "int64", "0", "average"),
         ("ESTADO", "string", None, "none"), ("MES", "string", None, "none"),
         ("ES_CORREO", "int64", "0", "sum"),
-        ("TEMA_ANTERIOR", "string", None, "none"), ("METODO_TEMA", "string", None, "none"), ("TIPO_CORREO", "string", None, "none")]:
+        ("TEMA_ANTERIOR", "string", None, "none"), ("METODO_TEMA", "string", None, "none"), ("TIPO_CORREO", "string", None, "none"), ("DIA_SEMANA", "string", None, "none"), ("TIPO_DIA", "string", None, "none"), ("FERIADO", "string", None, "none"), ("ES_HABIL", "int64", "0", "sum")]:
     tickets += col("Tickets", name, dt, fmt, summ)
 tickets += """\tpartition Tickets = m
 \t\tmode: import
@@ -135,8 +135,8 @@ tickets += """\tpartition Tickets = m
 \t\t\t\t    Origen = Excel.Workbook(MasReciente[Content], null, true),
 \t\t\t\t    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 \t\t\t\t    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
-\t\t\t\t    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO"}, MissingField.UseNull),
-\t\t\t\t    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}, {"TIPO_CORREO", type text}}),
+\t\t\t\t    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO", "DIA_SEMANA", "TIPO_DIA", "FERIADO", "ES_HABIL"}, MissingField.UseNull),
+\t\t\t\t    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}, {"TIPO_CORREO", type text}, {"DIA_SEMANA", type text}, {"TIPO_DIA", type text}, {"FERIADO", type text}, {"ES_HABIL", Int64.Type}}),
 \t\t\t\t    TemaVacio = Table.ReplaceValue(Tipos, each [TEMA], each if [TEMA] = null or Text.Trim([TEMA]) = "" then "Sin tema" else [TEMA], Replacer.ReplaceValue, {"TEMA"})
 \t\t\t\tin
 \t\t\t\t    TemaVacio

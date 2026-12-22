@@ -181,6 +181,39 @@ table Tickets
 
 		annotation SummarizationSetBy = Automatic
 
+	column DIA_SEMANA
+		dataType: string
+		lineageTag: 0d6fa187-4393-564f-b70c-c3e776e2da4c
+		summarizeBy: none
+		sourceColumn: DIA_SEMANA
+
+		annotation SummarizationSetBy = Automatic
+
+	column TIPO_DIA
+		dataType: string
+		lineageTag: f4c5556a-6138-52d2-bf22-bcfd6ebe4e7e
+		summarizeBy: none
+		sourceColumn: TIPO_DIA
+
+		annotation SummarizationSetBy = Automatic
+
+	column FERIADO
+		dataType: string
+		lineageTag: fa42f4d7-cd76-5ac2-8ee9-99a6c376b67c
+		summarizeBy: none
+		sourceColumn: FERIADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column ES_HABIL
+		dataType: int64
+		formatString: 0
+		lineageTag: 96455ace-83f3-5e50-b0a8-d8901f18bd23
+		summarizeBy: sum
+		sourceColumn: ES_HABIL
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Tickets = m
 		mode: import
 		source =
@@ -191,8 +224,8 @@ table Tickets
 				    Origen = Excel.Workbook(MasReciente[Content], null, true),
 				    Datos_Sheet = Origen{[Item="Datos",Kind="Sheet"]}[Data],
 				    Encabezados = Table.PromoteHeaders(Datos_Sheet, [PromoteAllScalars=true]),
-				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO"}, MissingField.UseNull),
-				    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}, {"TIPO_CORREO", type text}}),
+				    Columnas = Table.SelectColumns(Encabezados, {"SOLICITANTE", "ORIGEN", "CATEGORIA", "TEMA", "RESOLUTOR", "DETALLE", "FECHA", "DIAS", "ESTADO", "MES", "ES_CORREO", "TEMA_ANTERIOR", "METODO_TEMA", "TIPO_CORREO", "DIA_SEMANA", "TIPO_DIA", "FERIADO", "ES_HABIL"}, MissingField.UseNull),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"SOLICITANTE", type text}, {"ORIGEN", Int64.Type}, {"CATEGORIA", Int64.Type}, {"TEMA", type text}, {"RESOLUTOR", type text}, {"DETALLE", type text}, {"FECHA", type date}, {"DIAS", Int64.Type}, {"ESTADO", type text}, {"MES", type text}, {"ES_CORREO", Int64.Type}, {"TEMA_ANTERIOR", type text}, {"METODO_TEMA", type text}, {"TIPO_CORREO", type text}, {"DIA_SEMANA", type text}, {"TIPO_DIA", type text}, {"FERIADO", type text}, {"ES_HABIL", Int64.Type}}),
 				    TemaVacio = Table.ReplaceValue(Tipos, each [TEMA], each if [TEMA] = null or Text.Trim([TEMA]) = "" then "Sin tema" else [TEMA], Replacer.ReplaceValue, {"TEMA"})
 				in
 				    TemaVacio

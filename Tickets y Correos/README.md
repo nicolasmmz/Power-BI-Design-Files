@@ -32,4 +32,5 @@ Tickets 7.705 · Promedio mensual 1.101 · Tema principal Accesos, VPN y Contras
 ## Columnas extra en Datos
 - `TEMA_ANTERIOR`: tema antes de la recategorización.
 - `TIPO_CORREO`: tipo de solicitud de correo (solo tickets con correo), por palabras clave.
+- `DIA_SEMANA`, `TIPO_DIA` (Hábil / Fin de semana / Feriado), `FERIADO` (nombre), `ES_HABIL` (1/0). Feriados Chile 2026. Hoja aparte `Dias_no_habiles`.
 - `METODO_TEMA`: Original / Modelo por similitud / Palabra clave (parámetros usuario) / Palabra clave complementaria / Derivación a otra área / Sin información suficiente.
