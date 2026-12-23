@@ -91,7 +91,19 @@ kw_rows += [{'ORIGEN_REGLA':'Derivación (no TI)','CODIGO':'','TEMA':DERIV,'PALA
 kw_rows += [{'ORIGEN_REGLA':'Complementaria','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in SUPP for x in xs]
 kw = pd.DataFrame(kw_rows)
 kw = pd.concat([kw, pd.DataFrame([{'ORIGEN_REGLA':'Tipo de correo','CODIGO':'','TEMA':t,'PALABRA':x} for t, xs in TIPOS for x in xs])])
-NH = D[D.ES_HABIL == 0][['FECHA','DIA_SEMANA','TIPO_DIA','FERIADO','SOLICITANTE','TEMA','DETALLE','MES']].sort_values('FECHA')
+NH = D[D.ES_HABIL == 0][['FECHA','DIA_SEMANA','TIPO_DIA','FERIADO','SOLICITANTE','TEMA','DETALLE','DIAS','MES']].sort_values('FECHA', kind='stable').reset_index(drop=True)
+_nf = pd.to_datetime(NH.FECHA)
+NH.insert(0, 'N', range(1, len(NH) + 1))
+NH['DIAS_DESDE_TICKET_ANTERIOR'] = _nf.diff().dt.days
+def _next_habil(d):
+    d = d + pd.Timedelta(days=1)
+    while d.dayofweek >= 5 or d.strftime('%Y-%m-%d') in FERIADOS:
+        d += pd.Timedelta(days=1)
+    return d
+_nh = _nf.map(_next_habil)
+NH['SIGUIENTE_DIA_HABIL'] = _nh.dt.date
+NH['DIAS_HASTA_DIA_HABIL'] = (_nh - _nf).dt.days
+NH = NH.rename(columns={'DIAS': 'DIAS_REGISTRADOS'})
 rd = pd.crosstab(D.MES, D.TIPO_DIA); rd = rd.reindex(columns=['Hábil','Fin de semana','Feriado'], fill_value=0)
 rd['Total'] = rd.sum(axis=1); rd['% no hábil'] = ((rd['Fin de semana'] + rd['Feriado']) / rd.Total).round(4)
 rd.loc['Total'] = [rd['Hábil'].sum(), rd['Fin de semana'].sum(), rd['Feriado'].sum(), rd.Total.sum(), round((rd['Fin de semana'].sum()+rd['Feriado'].sum())/rd.Total.sum(),4)]
