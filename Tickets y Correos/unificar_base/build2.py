@@ -96,9 +96,29 @@ rd = pd.crosstab(D.MES, D.TIPO_DIA); rd = rd.reindex(columns=['Hábil','Fin de s
 rd['Total'] = rd.sum(axis=1); rd['% no hábil'] = ((rd['Fin de semana'] + rd['Feriado']) / rd.Total).round(4)
 rd.loc['Total'] = [rd['Hábil'].sum(), rd['Fin de semana'].sum(), rd['Feriado'].sum(), rd.Total.sum(), round((rd['Fin de semana'].sum()+rd['Feriado'].sum())/rd.Total.sum(),4)]
 rd = rd.reset_index()
+_cal = pd.DataFrame({'FECHA': pd.date_range('2026-06-01', '2026-12-31', freq='D')})
+_cal['DIA_SEMANA'] = _cal.FECHA.dt.dayofweek.map(lambda i: DIAS_ES[i])
+_cal['FERIADO'] = _cal.FECHA.dt.strftime('%Y-%m-%d').map(FERIADOS)
+_cal['TIPO_DIA'] = 'Hábil'
+_cal.loc[_cal.FECHA.dt.dayofweek >= 5, 'TIPO_DIA'] = 'Fin de semana'
+_cal.loc[_cal.FERIADO.notna(), 'TIPO_DIA'] = 'Feriado'
+_cal['MES'] = _cal.FECHA.dt.strftime('%Y-%m')
+_cnt = pd.to_datetime(D.FECHA).value_counts()
+_cal['Tickets'] = _cal.FECHA.map(_cnt).fillna(0).astype(int)
+_cal['FECHA'] = _cal.FECHA.dt.date
+DNH = _cal[_cal.TIPO_DIA != 'Hábil'][['FECHA','DIA_SEMANA','TIPO_DIA','FERIADO','MES','Tickets']].reset_index(drop=True)
+rdn = DNH.groupby('MES').agg(Sabados=('DIA_SEMANA', lambda x: (x == 'Sábado').sum()), Domingos=('DIA_SEMANA', lambda x: (x == 'Domingo').sum()),
+        Dias_no_habiles=('FECHA','size')).reset_index()
+_fw = DNH[(DNH.TIPO_DIA == 'Feriado') & ~DNH.DIA_SEMANA.isin(['Sábado','Domingo'])].groupby('MES').size().rename('Feriados_lun_a_vie')
+rdn = rdn.merge(_fw.reset_index(), on='MES', how='left').fillna({'Feriados_lun_a_vie': 0})
+rdn['Feriados_lun_a_vie'] = rdn.Feriados_lun_a_vie.astype(int)
+rdn = rdn[['MES','Sabados','Domingos','Feriados_lun_a_vie','Dias_no_habiles']]
+rdn = rdn.merge(_cal.groupby('MES').size().rename('Dias_mes').reset_index(), on='MES')
+rdn['Dias_habiles'] = rdn.Dias_mes - rdn.Dias_no_habiles
+rdn = pd.concat([rdn, pd.DataFrame([dict(MES='Total', **{c: rdn[c].sum() for c in rdn.columns if c != 'MES'})])])
 fer = pd.DataFrame([{'FECHA': pd.Timestamp(k).date(), 'DIA_SEMANA': DIAS_ES[pd.Timestamp(k).dayofweek], 'FERIADO': v,
                      'Tickets': int((D.FERIADO == v).sum())} for k, v in FERIADOS.items()])
-sheets = [('Datos', D), ('Dias_no_habiles', NH), ('Resumen_tipo_dia', rd), ('Feriados_2026', fer), ('Catalogo_Temas', cat), ('Correos_por_mes', g), ('Correos_por_tema', mo), ('Tema_x_mes', mx), ('Tema_x_mes_%', mxp),
+sheets = [('Datos', D), ('Dias_no_habiles', DNH), ('Resumen_dias_no_habiles', rdn), ('Tickets_dias_no_habiles', NH), ('Resumen_tipo_dia', rd), ('Feriados_2026', fer), ('Catalogo_Temas', cat), ('Correos_por_mes', g), ('Correos_por_tema', mo), ('Tema_x_mes', mx), ('Tema_x_mes_%', mxp),
           ('Top50_usuarios', tu), ('Usuario_x_tema', ut), ('Cambios_Sin_tema', cam), ('Derivaciones', der),
           ('Sin_tema_restante', sint), ('Reglas_Palabras_Clave', kw)]
 wb = Workbook(); wb.remove(wb.active)
